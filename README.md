@@ -20,6 +20,7 @@ Instead of displaying every event from your calendars, Event Spotlight Card uses
 - Match title, description, location, or calendar source with text operators or regular expressions
 - Customize matching events with labels, icons, colors, backgrounds, and Glow, Bounce, Pulse, or Blink effects
 - Show only the next event for recurring matches
+- Choose per rule whether timed events disappear at their start or remain visible until their end
 - Automatically calculate birthday, anniversary, and memorial years from simple calendar description markers
 - Optionally display days without matching events and customize their label, icon, color, and background
 - Six layouts: `Bubble`, `Chips`, `Mushroom`, `Pro`, `Square`, and `Ticker`
@@ -238,6 +239,7 @@ rules:
 | `show_icon_background_color` | `true`, `false` | Apply the selected color to the icon background |
 | `show_background_color` | `true`, `false` | Apply the selected color to the event background |
 | `show_first_match_only` | `true`, `false` | Display only the next upcoming event matching this rule |
+| `timed_event_hide` | `start`, `end` | Choose when a matching timed event disappears. `start` is the default and hides it at its start time. `end` keeps it visible until its end time. |
 | `glow_background` | `true`, `false` | Add a soft colored glow when the configured highlight period starts |
 | `glow_start_minutes` | `1` to `1440` | Number of minutes before the event reference time when Glow starts |
 | `bounce_icon` | `true`, `false` | Bounce the event icon, or the event dot in Bubble and Ticker layouts |
@@ -274,7 +276,7 @@ Regex examples:
 
 ## ⏱️ Event visibility
 
-- Timed events disappear as soon as their start time is reached.
+- Timed events disappear at their start time by default. Set `timed_event_hide: end` on an Include rule to keep matching events visible until their end time.
 - All-day events remain visible until `all_day_hide_time`, which defaults to `23:59`.
 - For all-day events, this hide time also serves as the reference point for Glow, Bounce, Pulse, and Blink lead times.
 - The card schedules effect activation and event removal automatically without waiting for the next `update_interval` refresh.
