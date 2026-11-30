@@ -90,6 +90,7 @@ const TRANSLATIONS = {
 				icon_background: "Show color behind the icon",
 				card_background: "Show color in the background",
 				next_match_only: "Only show the next matching event",
+				timed_event_hide: "Hide event",
 				blink: "Blink",
 				pulse: "Pulse",
 				glow: "Glow",
@@ -124,6 +125,8 @@ const TRANSLATIONS = {
 				list: "List",
 				two_columns: "2 columns",
 				three_columns: "3 columns",
+				timed_event_hide_start: "At event start",
+				timed_event_hide_end: "At event end",
 			},
 		},
 	},
@@ -205,6 +208,7 @@ const TRANSLATIONS = {
 				icon_background: "Afficher la couleur derrière l’icône",
 				card_background: "Afficher la couleur en arrière-plan",
 				next_match_only: "Afficher uniquement le prochain événement",
+				timed_event_hide: "Masquer l’événement",
 				blink: "Faire clignoter",
 				pulse: "Faire pulser",
 				glow: "Halo lumineux",
@@ -239,6 +243,8 @@ const TRANSLATIONS = {
 				list: "Liste",
 				two_columns: "2 colonnes",
 				three_columns: "3 colonnes",
+				timed_event_hide_start: "Au début de l’événement",
+				timed_event_hide_end: "À la fin de l’événement",
 			},
 		},
 	},
@@ -634,6 +640,7 @@ class EventSpotlightCard extends HTMLElement {
 				EventSpotlightCard.SECURITY_LIMITS.calendar,
 			),
 			start_date: this._date(event.start),
+			end_date: event.end ? this._date(event.end) : null,
 			default_icon: this._safeIcon(
 				calendar.icon || state?.attributes?.icon,
 			),
@@ -740,6 +747,7 @@ class EventSpotlightCard extends HTMLElement {
 			),
 			show_first_match_only:
 				rule?.show_first_match_only === true,
+			timed_event_hide: rule?.timed_event_hide === "end" ? "end" : "start",
 		};
 	}
 
@@ -910,10 +918,17 @@ class EventSpotlightCard extends HTMLElement {
 		return now < hideAt;
 	}
 
+	_timedEventHideTime(event) {
+		if (event.timed_event_hide === "end" && event.end_date instanceof Date && !Number.isNaN(event.end_date.getTime())) {
+			return event.end_date.getTime();
+		}
+		return event.start_date.getTime();
+	}
+
 	_isEventVisible(event, now = new Date()) {
 		const allDay = /^\d{4}-\d{2}-\d{2}$/.test(event.start || "");
 		if (allDay) return this._isAllDayEventVisible(event, now);
-		return now < event.start_date;
+		return now.getTime() < this._timedEventHideTime(event);
 	}
 
 	_scheduleVisibilityRefresh(events, now = new Date()) {
@@ -939,8 +954,8 @@ class EventSpotlightCard extends HTMLElement {
 				return;
 			}
 
-			const startAt = event.start_date.getTime();
-			if (startAt > now.getTime()) refreshTimes.push(startAt);
+			const hideAt = this._timedEventHideTime(event);
+			if (hideAt > now.getTime()) refreshTimes.push(hideAt);
 		});
 
 		refreshTimes.sort((a, b) => a - b);
@@ -2785,17 +2800,18 @@ class EventSpotlightCardEditor extends HTMLElement {
 							<div class="rule-editor-group-title">${this._t("rules.group_appearance")}</div>
 							<label>${this._t("rules.label")}<input data-rule-key="label" type="text" value="${label}" placeholder="${this._t("rules.label_placeholder")}"></label>
 							<ha-form class="rule-appearance-form" data-rule-form="${index}"></ha-form>
-							<div class="rule-color-options"><label class="compact-option"><ha-switch data-rule-option="show_icon_background_color" ${rule.show_icon_background_color !== false ? "checked" : ""}></ha-switch><span>${this._t("rules.icon_background")}</span></label><label class="compact-option"><ha-switch data-rule-option="show_background_color" ${rule.show_background_color !== false ? "checked" : ""}></ha-switch><span>${this._t("rules.card_background")}</span></label></div>
+							<div class="rule-color-options"><label class="compact-option"><span>${this._t("rules.icon_background")}</span><ha-switch data-rule-option="show_icon_background_color" ${rule.show_icon_background_color !== false ? "checked" : ""}></ha-switch></label><label class="compact-option"><span>${this._t("rules.card_background")}</span><ha-switch data-rule-option="show_background_color" ${rule.show_background_color !== false ? "checked" : ""}></ha-switch></label></div>
 						</section>
 						<section class="rule-editor-group${field === "empty_day" ? " hidden" : ""}">
 							<div class="rule-editor-group-title">${this._t("rules.group_behavior")}</div>
-							<label class="compact-option"><ha-switch data-rule-option="show_first_match_only" ${rule.show_first_match_only === true ? "checked" : ""}></ha-switch><span>${this._t("rules.next_match_only")}</span></label>
+							<label class="compact-option"><span>${this._t("rules.next_match_only")}</span><ha-switch data-rule-option="show_first_match_only" ${rule.show_first_match_only === true ? "checked" : ""}></ha-switch></label>
+							<div class="timed-event-hide-row"><span>${this._t("rules.timed_event_hide")}</span><div class="timed-event-hide-options" role="group" aria-label="${this._t("rules.timed_event_hide")}"><button type="button" data-rule-timed-hide="start" class="${rule.timed_event_hide !== "end" ? "selected" : ""}">${this._t("options.timed_event_hide_start")}</button><button type="button" data-rule-timed-hide="end" class="${rule.timed_event_hide === "end" ? "selected" : ""}">${this._t("options.timed_event_hide_end")}</button></div></div>
 						</section>
 						<section class="rule-editor-group${field === "empty_day" ? " hidden" : ""}">
 							<div class="rule-editor-group-title">${this._t("rules.group_highlight")}</div>
 							<div class="rule-highlight-grid">
 								<div class="rule-highlight-card">
-									<label class="compact-option rule-highlight-toggle"><ha-switch data-rule-option="glow_background" ${rule.glow_background === true ? "checked" : ""}></ha-switch><span>${this._t("rules.glow")}</span></label>
+									<label class="compact-option rule-highlight-toggle"><span>${this._t("rules.glow")}</span><ha-switch data-rule-option="glow_background" ${rule.glow_background === true ? "checked" : ""}></ha-switch></label>
 									<div class="rule-highlight-options${rule.glow_background === true ? "" : " hidden"}" data-rule-highlight-options="glow">
 										<div class="rule-duration-row">
 											<input data-rule-highlight-value="glow" type="number" min="1" max="${glowDurationUnit === "hours" ? 24 : 59}" step="1" value="${glowDurationValue}">
@@ -2806,7 +2822,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 									</div>
 								</div>
 								<div class="rule-highlight-card">
-									<label class="compact-option rule-highlight-toggle"><ha-switch data-rule-option="bounce_icon" ${rule.bounce_icon === true ? "checked" : ""}></ha-switch><span>${this._t("rules.bounce")}</span></label>
+									<label class="compact-option rule-highlight-toggle"><span>${this._t("rules.bounce")}</span><ha-switch data-rule-option="bounce_icon" ${rule.bounce_icon === true ? "checked" : ""}></ha-switch></label>
 									<div class="rule-highlight-options${rule.bounce_icon === true ? "" : " hidden"}" data-rule-highlight-options="bounce">
 										<div class="rule-duration-row">
 											<input data-rule-highlight-value="bounce" type="number" min="1" max="${bounceDurationUnit === "hours" ? 24 : 59}" step="1" value="${bounceDurationValue}">
@@ -2817,7 +2833,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 									</div>
 								</div>
 								<div class="rule-highlight-card">
-									<label class="compact-option rule-highlight-toggle"><ha-switch data-rule-option="pulse_background" ${rule.pulse_background === true ? "checked" : ""}></ha-switch><span>${this._t("rules.pulse")}</span></label>
+									<label class="compact-option rule-highlight-toggle"><span>${this._t("rules.pulse")}</span><ha-switch data-rule-option="pulse_background" ${rule.pulse_background === true ? "checked" : ""}></ha-switch></label>
 									<div class="rule-highlight-options${rule.pulse_background === true ? "" : " hidden"}" data-rule-highlight-options="pulse">
 										<div class="rule-duration-row">
 											<input data-rule-highlight-value="pulse" type="number" min="1" max="${pulseDurationUnit === "hours" ? 24 : 59}" step="1" value="${pulseDurationValue}">
@@ -2828,7 +2844,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 									</div>
 								</div>
 								<div class="rule-highlight-card">
-									<label class="compact-option rule-highlight-toggle"><ha-switch data-rule-option="blink_background" ${rule.blink_background === true ? "checked" : ""}></ha-switch><span>${this._t("rules.blink")}</span></label>
+									<label class="compact-option rule-highlight-toggle"><span>${this._t("rules.blink")}</span><ha-switch data-rule-option="blink_background" ${rule.blink_background === true ? "checked" : ""}></ha-switch></label>
 									<div class="rule-highlight-options${rule.blink_background === true ? "" : " hidden"}" data-rule-highlight-options="blink">
 										<div class="rule-duration-row">
 											<input data-rule-highlight-value="blink" type="number" min="1" max="${blinkDurationUnit === "hours" ? 24 : 59}" step="1" value="${blinkDurationValue}">
@@ -3184,6 +3200,13 @@ class EventSpotlightCardEditor extends HTMLElement {
 					font-size: 12px;
 				}
 
+				.compact-option { justify-content: space-between; gap: 12px; }
+				.compact-option ha-switch { flex: 0 0 auto; }
+				.timed-event-hide-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--primary-text-color); font-size: 12px; }
+				.timed-event-hide-options { display: grid; grid-template-columns: repeat(2,max-content); gap: 3px; flex: 0 0 auto; padding: 3px; border: 1px solid var(--divider-color); border-radius: 9px; background: var(--secondary-background-color); }
+				.timed-event-hide-options button { min-width: 0; min-height: 34px; padding: 6px 10px; border: 0; border-radius: 6px; color: var(--secondary-text-color); background: transparent; font: inherit; font-weight: 600; cursor: pointer; }
+				.timed-event-hide-options button.selected { color: var(--primary-text-color); background: var(--ha-card-background,var(--card-background-color)); box-shadow: 0 1px 3px rgba(0,0,0,.16); }
+
 				.rule-icon-field,
 				.rule-icon-selector {
 					min-width: 0;
@@ -3259,6 +3282,10 @@ class EventSpotlightCardEditor extends HTMLElement {
 					display: none !important;
 				}
 
+				@media (max-width: 420px) {
+					.timed-event-hide-row { align-items: stretch; flex-direction: column; }
+					.timed-event-hide-options { grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; box-sizing: border-box; }
+				}
 				@media (max-width: 600px) {
 					.grid,
 					.rule-grid,
@@ -3573,6 +3600,23 @@ class EventSpotlightCardEditor extends HTMLElement {
 			});
 		});
 
+		this.querySelectorAll("[data-rule-timed-hide]").forEach((button) => {
+			button.addEventListener("click", () => {
+				const row = button.closest("[data-rule-index]");
+				const index = Number(row?.dataset.ruleIndex);
+				const value = button.dataset.ruleTimedHide;
+				if (!Number.isInteger(index) || !["start", "end"].includes(value)) return;
+				const rules = [...(this._config.rules || [])];
+				const current = { ...(rules[index] || {}) };
+				if (value === "start") delete current.timed_event_hide;
+				else current.timed_event_hide = "end";
+				rules[index] = current;
+				row.querySelectorAll("[data-rule-timed-hide]").forEach((item) => {
+					item.classList.toggle("selected", item.dataset.ruleTimedHide === value);
+				});
+				this._setRules(rules, false);
+			});
+		});
 		this.querySelectorAll("[data-rule-highlight-value], [data-rule-highlight-unit]").forEach((control) => {
 			const eventName = control.dataset.ruleHighlightValue ? "input" : "change";
 			control.addEventListener(eventName, () => {
@@ -3737,6 +3781,10 @@ class EventSpotlightCardEditor extends HTMLElement {
 			const form = row.querySelector("[data-rule-form]");
 			if (form) form.data = { icon: rule.icon || "", color: rule.color || "" };
 
+			row.querySelectorAll("[data-rule-timed-hide]").forEach((button) => {
+				const selectedValue = rule.timed_event_hide === "end" ? "end" : "start";
+				button.classList.toggle("selected", button.dataset.ruleTimedHide === selectedValue);
+			});
 			row.querySelectorAll("[data-rule-option]").forEach((toggle) => {
 				const optionKey = toggle.dataset.ruleOption;
 				toggle.checked = ["show_first_match_only", "blink_background", "pulse_background", "glow_background", "bounce_icon"].includes(optionKey)
