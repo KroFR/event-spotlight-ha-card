@@ -2,31 +2,64 @@
 
 [← Back to README](../README.md)
 
-Event Spotlight Card includes translations for its card and visual editor.
+Help translate **Event Spotlight Card** into your language. You do not need to know JavaScript. Each language has its own JSON file, and GitHub Actions keeps the generated files synchronized after a pull request is merged.
 
-| Language | Code | Contributors | Reviewed by |
+Please contribute to languages you understand well. AI tools are welcome for a first draft, but review the wording yourself before submitting it.
+
+## Available languages
+
+| Language | Code | Reviewed by | JSON file |
 | --- | --- | --- | --- |
-| English | `en` | [KroFR](https://github.com/KroFR) | [KroFR](https://github.com/KroFR) |
-| French | `fr` | [KroFR](https://github.com/KroFR) | [KroFR](https://github.com/KroFR) |
-| German | `de` | [KoMa1978](https://github.com/KoMa1978) | [KoMa1978](https://github.com/KoMa1978) |
+| English | `en` | [KroFR](https://github.com/KroFR) | [en.json](../dist/translations/en.json) |
+| French | `fr` | [KroFR](https://github.com/KroFR) | [fr.json](../dist/translations/fr.json) |
+| German | `de` | [KoMa1978](https://github.com/KoMa1978) | [de.json](../dist/translations/de.json) |
 
-## Suggesting a correction or new language
+## Add a new language
 
-Open a [translation issue or language request](https://github.com/KroFR/event-spotlight-ha-card/issues/). Include:
+1. Open [en.json](../dist/translations/en.json) and use it as your template. On GitHub, select **Raw** to download it, or **Edit** in your fork.
+2. Create a file in `dist/translations/` using a lowercase language code, such as `it.json` for Italian or `pt-br.json` for Brazilian Portuguese.
+3. Set `meta.name` to the language's name and translate **only the text values**. Keep all JSON keys, section names, and placeholders such as `{n}` unchanged.
+4. Check that the JSON is valid. Keep commas, quotation marks, and braces in place. If possible, test the card and visual editor in Home Assistant.
+5. Open a [pull request](https://github.com/KroFR/event-spotlight-ha-card/pulls) with the JSON file. Check that **Translation Tests** passes. If it fails, open the failed check to identify the problem.
 
-1. Language name and BCP 47 code (for example, `it` for Italian).
-2. Current text and suggested wording, or the new language requested.
-3. Screenshots or context if a label is ambiguous.
+**You do not need to edit** `event-spotlight-card.js`, `manifest.json`, or the GitHub workflows. After the pull request is merged, Translation Sync proposes the generated updates automatically.
 
-## Contributing translations
+### Example
 
-Translations are currently maintained in the `TRANSLATIONS` object in `event-spotlight-card.js`.
+Keep the key on the left and translate only the value on the right:
 
-1. Start from the latest source file in the repository.
-2. Add or update the relevant language dictionary in `TRANSLATIONS`.
-3. Preserve existing keys, nesting, and placeholders such as `{n}`.
-4. Compare the language's keys with the English dictionary to avoid missing entries.
-5. Check that the JSON is valid. Keep commas and quotation marks in place. If possible, test the language in Home Assistant, including the visual editor and mobile view.
-6. Submit a pull request with the language code and a short summary.
+```json
+{
+  "today": "Oggi",
+  "in_days": "Tra {n} giorni"
+}
+```
 
-For regional variants, include the specific locale in your request and explain any differences from the base language.
+This is only an example of two entries, not a complete language file. Copy the full `en.json` dictionary when adding a language.
+
+## Placeholders
+
+Some messages include variables that the card replaces at runtime. For example:
+
+```json
+{
+  "in_days": "In {n} days",
+  "years": "{n} yo"
+}
+```
+
+- Keep `{n}` exactly as written, including the braces.
+- Translate the surrounding text naturally.
+- Do not add, rename, or remove placeholders.
+
+## Improve an existing translation
+
+1. Open the language's JSON file in the table above.
+2. Correct the text without changing its key or placeholders.
+3. Submit a [pull request](https://github.com/KroFR/event-spotlight-ha-card/pulls) explaining the change.
+
+Prefer to report an issue? [Open a translation issue](https://github.com/KroFR/event-spotlight-ha-card/issues/new/choose) and include the language, current text, suggested wording, and a screenshot if useful.
+
+## Need help?
+
+You can [request a new language or ask a question](https://github.com/KroFR/event-spotlight-ha-card/issues/new/choose) without editing any code. Mention the language and regional variant you want to contribute.
