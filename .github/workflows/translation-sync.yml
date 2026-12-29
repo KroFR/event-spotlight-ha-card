@@ -1,0 +1,56 @@
+name: Translation Sync
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dist/translations/*.json'
+      - 'scripts/generate-translation-manifest.cjs'
+      - 'scripts/embed-english-translations.cjs'
+      - '.github/workflows/translation-sync.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync-translations:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Generate translation manifest
+        run: node scripts/generate-translation-manifest.cjs --write
+      - name: Synchronize embedded English translations
+        run: node scripts/embed-english-translations.cjs --write
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.TRANSLATION_APP_ID }}
+          private-key: ${{ secrets.TRANSLATION_APP_PRIVATE_KEY }}
+      - name: Create or update translation synchronization pull request
+        id: create-pr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          add-paths: |
+              dist/translations/manifest.json
+              dist/event-spotlight-card.js
+          branch: automation/update-translation-manifest
+          base: main
+          commit-message: 'chore: synchronize translation assets'
+          title: 'chore: synchronize translation assets'
+          body: |
+            Automatically regenerate the translation manifest and synchronize the embedded English fallback from en.json.
+          delete-branch: true
+      - name: Enable auto-merge
+        if: steps.create-pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_URL: ${{ steps.create-pr.outputs.pull-request-url }}
+        run: gh pr merge "$PR_URL" --auto --rebase
