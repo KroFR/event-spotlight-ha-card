@@ -33,6 +33,11 @@ rules:
     color: red
 ```
 
+### Duplicate rules in the Visual Editor
+
+Select the **Duplicate rule** icon next to a rule's delete button. The copy appears directly after the original and opens for editing. It keeps the original conditions, colors, and animations. If the rule has a custom name, the copy receives a localized “Copy” suffix. Edit the copy independently.
+
+
 ## Rule fields and matching
 
 | Option | Values / purpose |
@@ -71,6 +76,32 @@ Regex examples:
 | `birthday$` | Values ending with `birthday` |
 | `\b(doctor\|dentist)\b` | Matches doctor or dentist as complete words |
 | `recycl(e\|ing\|ables)` | Different recycling terms |
+
+### Independent rule colors
+
+The existing `color` setting remains the main color. In the Visual Editor, expand **Advanced colors** below Color to override individual elements. All three overrides are optional.
+
+| Option | Controls | When omitted |
+| --- | --- | --- |
+| `icon_color` | Icon or event dot | Uses `color` |
+| `text_color` | Event title only | Uses the theme's primary text color |
+| `background_color` | Event background and highlight effects | Uses `color` |
+
+Dates, times, descriptions, and calendar details retain their theme colors. Existing rules using only `color` need no changes.
+
+```yaml
+rules:
+  - action: include
+    field: summary
+    operator: contains
+    value: Important
+    color: blue
+    icon_color: black
+    text_color: white
+    background_color: red
+    pulse_background: true
+```
+
 
 ## Colors and effects
 
