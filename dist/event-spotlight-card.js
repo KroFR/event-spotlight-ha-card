@@ -59,6 +59,7 @@ const TRANSLATIONS = {
 				show_card_background: "Show card background",
 				show_date: "Show date",
 				show_relative_date: "Show relative date",
+				show_year: "Show year",
 				show_time: "Show time",
 				show_description: "Show description",
 				show_location: "Show location",
@@ -178,6 +179,7 @@ const TRANSLATIONS = {
 				show_card_background: "Afficher le fond de la carte",
 				show_date: "Afficher la date",
 				show_relative_date: "Afficher la date relative",
+				show_year: "Afficher l’année",
 				show_time: "Afficher l’heure",
 				show_description: "Afficher la description",
 				show_location: "Afficher le lieu",
@@ -286,6 +288,7 @@ class EventSpotlightCard extends HTMLElement {
 		show_calendar_source: false,
 		show_date: true,
 		show_relative_date: true,
+		show_year: true,
 		show_time: true,
 		show_description: false,
 		show_location: false,
@@ -1148,15 +1151,16 @@ class EventSpotlightCard extends HTMLElement {
 
 	_formatDate(date, lang = this._lang()) {
 		const preference = this._hass?.locale?.date_format;
+		const showYear = this._config?.show_year ?? EventSpotlightCard.FIELD_DEFAULTS.show_year;
 		const zone = this._displayTimeZone();
 		const formatLanguage = preference === "system" ? undefined : preference === "language" ? (this._hass?.locale?.language || lang) : lang;
 		const parts = new Intl.DateTimeFormat(formatLanguage, { weekday: "short", day: "numeric", month: "short", ...(zone ? { timeZone: zone } : {}) }).formatToParts(date);
 		const part = (type) => parts.find((item) => item.type === type)?.value || "";
 		const order = preference === "DMY" ? ["day", "month", "year"] : preference === "MDY" ? ["month", "day", "year"] : preference === "YMD" ? ["year", "month", "day"] : null;
-		if (!order) return new Intl.DateTimeFormat(formatLanguage, { weekday: "short", day: "numeric", month: "short", year: "numeric", ...(zone ? { timeZone: zone } : {}) }).format(date);
+		if (!order) return new Intl.DateTimeFormat(formatLanguage, { weekday: "short", day: "numeric", month: "short", ...(showYear ? { year: "numeric" } : {}), ...(zone ? { timeZone: zone } : {}) }).format(date);
 		const year = new Intl.DateTimeFormat(formatLanguage, { year: "numeric", ...(zone ? { timeZone: zone } : {}) }).format(date);
 		const values = { day: part("day"), month: part("month"), year };
-		return `${part("weekday")}, ${order.map((key) => values[key]).join(" ")}`;
+		return `${part("weekday")}, ${order.filter((key) => key !== "year" || showYear).map((key) => values[key]).join(" ")}`;
 	}
 
 	_displayTimeZone() {
@@ -2722,7 +2726,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 		const isBubble = layout === "bubble";
 		const locksDateTime = isBubble || layout === "ticker";
 		const rows = {
-			date_time: `<div class="appearance-switches">${this._switchRow("show_date", this._t("appearance.show_date"))}${this._switchRow("show_relative_date", this._t("appearance.show_relative_date"))}${this._switchRow("show_time", this._t("appearance.show_time"))}</div>`,
+			date_time: `<div class="appearance-switches">${this._switchRow("show_date", this._t("appearance.show_date"))}${this._switchRow("show_relative_date", this._t("appearance.show_relative_date"))}${this._switchRow("show_year", this._t("appearance.show_year"))}${this._switchRow("show_time", this._t("appearance.show_time"))}</div>`,
 			description: this._switchRow("show_description", this._t("appearance.show_description")),
 			location: this._switchRow("show_location", this._t("appearance.show_location")),
 			calendar: this._switchRow("show_calendar_source", this._t("appearance.show_calendar")),
@@ -4094,6 +4098,12 @@ class EventSpotlightCardEditor extends HTMLElement {
 		const enabled = this._config?.show_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_date;
 		relativeSwitch.disabled = !enabled;
 		relativeSwitch.closest(".switch-row")?.classList.toggle("date-option-disabled", !enabled);
+		const yearSwitch = this.querySelector('ha-switch[data-config="show_year"]');
+		if (yearSwitch) {
+			const yearEnabled = enabled && !(this._config?.show_relative_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_relative_date);
+			yearSwitch.disabled = !yearEnabled;
+			yearSwitch.closest(".switch-row")?.classList.toggle("date-option-disabled", !yearEnabled);
+		}
 	}
 
 	_updateValues() {
@@ -4154,7 +4164,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 			delete config[key];
 		this._config = config;
 		this._scheduleConfigChanged(config);
-		if (key === "show_date") this._updateDateSwitchState();
+		if (key === "show_date" || key === "show_relative_date") this._updateDateSwitchState();
 		if (key === "layout" || key === "language") {
 			this._render();
 			this._updateValues();
