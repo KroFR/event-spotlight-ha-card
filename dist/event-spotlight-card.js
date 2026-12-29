@@ -2156,6 +2156,9 @@ class EventSpotlightCard extends HTMLElement {
 				border-radius: 999px;
 				background: var(--secondary-background-color);
 			}
+			.ticker-card:not(:has(> .ticker-date)) {
+				grid-template-columns: minmax(0, 1fr);
+			}
 			.ticker-card.ticker-mushroom-shape {
 				border-radius: var(--ha-card-border-radius, 12px);
 			}
