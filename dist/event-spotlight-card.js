@@ -1389,6 +1389,7 @@ class EventSpotlightCard extends HTMLElement {
 		const cardArrangement = supportsCardArrangement && ["left", "center", "right", "justified", "stretched", "list", "2-columns", "3-columns"].includes(configuredArrangement)
 			? configuredArrangement
 			: EventSpotlightCard.FIELD_DEFAULTS.card_arrangement;
+		this.classList.toggle("square-layout", layout === "square");
 		const darkMode = Boolean(this._hass?.themes?.darkMode);
 		const now = new Date();
 		const filteredVisibleEvents =
@@ -1694,6 +1695,23 @@ class EventSpotlightCard extends HTMLElement {
 				width: 100%;
 				padding: 0;
 				overflow: visible;
+			}
+			/* Let a manually sized Sections grid cell constrain Square content. */
+			:host(.square-layout) {
+				height: 100%;
+				min-height: 0;
+			}
+			:host(.square-layout) ha-card {
+				height: 100%;
+				min-height: 0;
+				overflow: hidden;
+			}
+			:host(.square-layout) .card-content {
+				display: flex;
+				flex-direction: column;
+				box-sizing: border-box;
+				height: 100%;
+				min-height: 0;
 			}
 			ha-card.no-card-background {
 				background: transparent;
@@ -2099,6 +2117,12 @@ class EventSpotlightCard extends HTMLElement {
 			/* Square layout                                                      */
 			/* ------------------------------------------------------------------ */
 			.events.square {
+				flex: 1 1 auto;
+				min-height: 0;
+				align-content: stretch;
+				grid-auto-rows: minmax(100px, 1fr);
+				overflow-y: auto;
+				overscroll-behavior: contain;
 				display: grid;
 				grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
 				box-sizing: border-box;
