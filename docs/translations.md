@@ -4,11 +4,11 @@
 
 Event Spotlight Card includes translations for its card and visual editor.
 
-| Language | Code | Contributors/Reviewed by
-| --- | --- | --- |
-| English | `en` | [KroFR](https://github.com/KroFR) |
-| French | `fr` | [KroFR](https://github.com/KroFR) |
-| German | `de` | [KoMa1978](https://github.com/KoMa1978) |
+| Language | Code | Contributors | Reviewed by |
+| --- | --- | --- | --- |
+| English | `en` | [KroFR](https://github.com/KroFR) | [KroFR](https://github.com/KroFR) |
+| French | `fr` | [KroFR](https://github.com/KroFR) | [KroFR](https://github.com/KroFR) |
+| German | `de` | [KoMa1978](https://github.com/KoMa1978) | [KoMa1978](https://github.com/KoMa1978) |
 
 ## Suggesting a correction or new language
 
