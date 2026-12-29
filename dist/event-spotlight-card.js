@@ -57,6 +57,7 @@ const TRANSLATIONS = {
 				show_header: "Show title",
 				show_header_icon: "Show title icon",
 				show_card_background: "Show card background",
+				show_date: "Show date",
 				show_relative_date: "Show relative date",
 				show_time: "Show time",
 				show_description: "Show description",
@@ -175,6 +176,7 @@ const TRANSLATIONS = {
 				show_header: "Afficher le titre",
 				show_header_icon: "Afficher l’icône du titre",
 				show_card_background: "Afficher le fond de la carte",
+				show_date: "Afficher la date",
 				show_relative_date: "Afficher la date relative",
 				show_time: "Afficher l’heure",
 				show_description: "Afficher la description",
@@ -282,6 +284,7 @@ class EventSpotlightCard extends HTMLElement {
 		ticker_mushroom_shape: false,
 		ticker_invert_light_colors: false,
 		show_calendar_source: false,
+		show_date: true,
 		show_relative_date: true,
 		show_time: true,
 		show_description: false,
@@ -1167,6 +1170,7 @@ class EventSpotlightCard extends HTMLElement {
 								day: "numeric",
 								month: "short",
 							}).format(d);
+		const showDate = this._config.show_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_date;
 		const showRelativeDate =
 			this._config.show_relative_date ??
 			EventSpotlightCard.FIELD_DEFAULTS.show_relative_date;
@@ -1176,13 +1180,14 @@ class EventSpotlightCard extends HTMLElement {
 				day: "numeric",
 				month: "short",
 			}).format(d);
+		if (!showDate) label = "";
 		const showTime =
 			this._config.show_time ?? EventSpotlightCard.FIELD_DEFAULTS.show_time;
 		if (
 			showTime &&
 			!/^\d{4}-\d{2}-\d{2}$/.test(event.start || "")
 		)
-			label += ` · ${new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(d)}`;
+			label += `${label ? " · " : ""}${new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(d)}`;
 		return label;
 	}
 
@@ -1410,6 +1415,7 @@ class EventSpotlightCard extends HTMLElement {
 				const month = new Intl.DateTimeFormat(lang, { month: "short" })
 					.format(firstEvent.start_date)
 					.replace(/\.$/, "");
+				const showDate = this._config.show_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_date;
 				const showRelativeDate = this._config.show_relative_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_relative_date;
 				const showTime = this._config.show_time ?? EventSpotlightCard.FIELD_DEFAULTS.show_time;
 				const showDescription = this._config.show_description ?? EventSpotlightCard.FIELD_DEFAULTS.show_description;
@@ -1417,7 +1423,7 @@ class EventSpotlightCard extends HTMLElement {
 				const showCalendarSource = this._config.show_calendar_source ?? EventSpotlightCard.FIELD_DEFAULTS.show_calendar_source;
 				const rows = tickerEvents.map((event) => {
 					const dateTime = [];
-					dateTime.push(
+					if (showDate) dateTime.push(
 						showRelativeDate
 							? this._relativeDateLabel(event, lang)
 							: new Intl.DateTimeFormat(lang, {
@@ -1450,7 +1456,7 @@ class EventSpotlightCard extends HTMLElement {
 					this._config.ticker_mushroom_shape ? "ticker-mushroom-shape" : "",
 					this._config.ticker_invert_light_colors ? "ticker-invert-light-colors" : "",
 				].filter(Boolean).join(" ");
-				eventBlocks = `<div class="${tickerClasses}"><div class="ticker-date"><span class="ticker-day">${this._escape(day)}</span><span class="ticker-month">${this._escape(month)}</span></div><div class="ticker-viewport"><div class="ticker-track">${rows}</div></div></div>`;
+				eventBlocks = `<div class="${tickerClasses}">${showDate ? `<div class="ticker-date"><span class="ticker-day">${this._escape(day)}</span><span class="ticker-month">${this._escape(month)}</span></div>` : ""}<div class="ticker-viewport"><div class="ticker-track">${rows}</div></div></div>`;
 			} else if (layout === "bubble") {
 				const groups = new Map();
 				visibleEvents.forEach((event) => {
@@ -1465,6 +1471,7 @@ class EventSpotlightCard extends HTMLElement {
 					const bubbleMonth = new Intl.DateTimeFormat(lang, { month: "short" }).format(first.start_date).replace(/\.$/, "");
 					const rows = dayEvents.map((event) => {
 						const showTime = this._config.show_time ?? EventSpotlightCard.FIELD_DEFAULTS.show_time;
+						const showDate = this._config.show_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_date;
 						const showRelativeDate = this._config.show_relative_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_relative_date;
 						const isAllDay = /^\d{4}-\d{2}-\d{2}$/.test(event.start || "");
 						let bubbleTime = "";
@@ -1477,7 +1484,7 @@ class EventSpotlightCard extends HTMLElement {
 								bubbleTime = endTime ? `${startTime} – ${endTime}` : startTime;
 							}
 						}
-						const relativeDate = showRelativeDate ? this._relativeDateLabel(event, lang) : "";
+						const relativeDate = showDate && showRelativeDate ? this._relativeDateLabel(event, lang) : "";
 						const dotColor = event.show_icon_background_color ? event.color : "var(--primary-color)";
 						const rowBackground = event.show_background_color
 							? `color-mix(in srgb, ${event.color} 9%, var(--ha-card-background, var(--card-background-color)))`
@@ -1499,7 +1506,7 @@ class EventSpotlightCard extends HTMLElement {
 							${extras ? `<div class="bubble-extra">${extras}</div>` : ""}
 						</div>`;
 					}).join("");
-					return `<div class="bubble-day-card"><div class="bubble-date"><div class="bubble-day-number">${this._escape(bubbleDay)}</div><div class="bubble-month">${this._escape(bubbleMonth)}</div></div><div class="bubble-body">${rows}</div></div>`;
+					return `<div class="bubble-day-card">${(this._config.show_date ?? true) ? `<div class="bubble-date"><div class="bubble-day-number">${this._escape(bubbleDay)}</div><div class="bubble-month">${this._escape(bubbleMonth)}</div></div>` : ""}<div class="bubble-body">${rows}</div></div>`;
 				}).join("");
 			} else if (layout === "pro") {
 				const groups = new Map();
@@ -1516,12 +1523,13 @@ class EventSpotlightCard extends HTMLElement {
 					const dayNumber = new Intl.DateTimeFormat(lang, { day: "2-digit" }).format(first.start_date);
 
 					const rows = dayEvents.map((event) => {
+						const showDate = this._config.show_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_date;
 						const showRelativeDate = this._config.show_relative_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_relative_date;
 						const showTime = this._config.show_time ?? EventSpotlightCard.FIELD_DEFAULTS.show_time;
 						const showDescription = this._config.show_description ?? EventSpotlightCard.FIELD_DEFAULTS.show_description;
 						const showLocation = this._config.show_location ?? EventSpotlightCard.FIELD_DEFAULTS.show_location;
 						const showCalendarSource = this._config.show_calendar_source ?? EventSpotlightCard.FIELD_DEFAULTS.show_calendar_source;
-						const dateLabel = showRelativeDate ? this._relativeDateLabel(event, lang) : "";
+						const dateLabel = showDate && showRelativeDate ? this._relativeDateLabel(event, lang) : "";
 						let timeLabel = "";
 						if (showTime) {
 							const isAllDay = /^\d{4}-\d{2}-\d{2}$/.test(event.start || "");
@@ -1559,7 +1567,7 @@ class EventSpotlightCard extends HTMLElement {
 					}).join("");
 
 					return `<div class="pro-day-group">
-						<div class="pro-date"><div class="pro-day">${this._escape(dayName)}</div><div class="pro-day-number">${this._escape(dayNumber)}</div></div>
+						${(this._config.show_date ?? true) ? `<div class="pro-date"><div class="pro-day">${this._escape(dayName)}</div><div class="pro-day-number">${this._escape(dayNumber)}</div></div>` : ""}
 						<div class="pro-accent"></div>
 						<div class="pro-events">${rows}</div>
 					</div>`;
@@ -1572,7 +1580,7 @@ class EventSpotlightCard extends HTMLElement {
 						? `<div class="event-anniversary">${anniversaryMeta}</div>`
 						: "";
 					const detailBlocks = {
-						date_time: `<div class="event-date">${this._escape(this._dateLabel(event, lang))}${layout === "mushroom" ? "" : anniversaryMeta}</div>`,
+						date_time: (this._dateLabel(event, lang) || (layout !== "mushroom" && anniversaryMeta)) ? `<div class="event-date">${this._escape(this._dateLabel(event, lang))}${layout === "mushroom" ? "" : anniversaryMeta}</div>` : "",
 						description: (this._config.show_description ?? EventSpotlightCard.FIELD_DEFAULTS.show_description) && event.description
 							? `<div class="event-detail">${this._escape(event.description)}</div>` : "",
 						location: (this._config.show_location ?? EventSpotlightCard.FIELD_DEFAULTS.show_location) && event.location
@@ -1724,6 +1732,7 @@ class EventSpotlightCard extends HTMLElement {
 				width: 100%;
 				gap: 8px;
 			}
+			.bubble-day-card:has(> .bubble-body:first-child) { grid-template-columns: minmax(0, 1fr) !important; }
 			.bubble-day-card {
 				display: grid;
 				grid-template-columns: 48px minmax(0, 1fr);
@@ -1952,6 +1961,7 @@ class EventSpotlightCard extends HTMLElement {
 				width: 100%;
 				gap: 0;
 			}
+			.pro-day-group:has(> .pro-accent:first-child) { grid-template-columns: 3px minmax(0, 1fr) !important; }
 			.pro-day-group {
 				display: grid;
 				box-sizing: border-box;
@@ -2689,7 +2699,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 		const isBubble = layout === "bubble";
 		const locksDateTime = isBubble || layout === "ticker";
 		const rows = {
-			date_time: `<div class="appearance-switches">${this._switchRow("show_relative_date", this._t("appearance.show_relative_date"))}${this._switchRow("show_time", this._t("appearance.show_time"))}</div>`,
+			date_time: `<div class="appearance-switches">${this._switchRow("show_date", this._t("appearance.show_date"))}${this._switchRow("show_relative_date", this._t("appearance.show_relative_date"))}${this._switchRow("show_time", this._t("appearance.show_time"))}</div>`,
 			description: this._switchRow("show_description", this._t("appearance.show_description")),
 			location: this._switchRow("show_location", this._t("appearance.show_location")),
 			calendar: this._switchRow("show_calendar_source", this._t("appearance.show_calendar")),
@@ -3106,6 +3116,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 				.drag-handle { color:var(--secondary-text-color); cursor:grab; }
 				.appearance-order-content { min-width:0; }
 				.appearance-switches { display:grid; gap:2px; }
+				.switch-row.date-option-disabled { opacity: 0.5; }
 				.switch-row {
 					display: flex;
 					align-items: center;
@@ -4054,6 +4065,14 @@ class EventSpotlightCardEditor extends HTMLElement {
 		);
 	}
 
+	_updateDateSwitchState() {
+		const relativeSwitch = this.querySelector('ha-switch[data-config="show_relative_date"]');
+		if (!relativeSwitch) return;
+		const enabled = this._config?.show_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_date;
+		relativeSwitch.disabled = !enabled;
+		relativeSwitch.closest(".switch-row")?.classList.toggle("date-option-disabled", !enabled);
+	}
+
 	_updateValues() {
 		if (!this._rendered || !this._config) return;
 		this.querySelectorAll("[data-config]").forEach((e) => {
@@ -4076,6 +4095,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 			else if (document.activeElement !== e)
 				e.value = value ?? "";
 		});
+		this._updateDateSwitchState();
 	}
 
 	_valueChanged(event) {
@@ -4111,6 +4131,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 			delete config[key];
 		this._config = config;
 		this._scheduleConfigChanged(config);
+		if (key === "show_date") this._updateDateSwitchState();
 		if (key === "layout" || key === "language") {
 			this._render();
 			this._updateValues();
