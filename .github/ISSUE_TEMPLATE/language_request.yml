@@ -1,0 +1,51 @@
+name: "🌍 Request a new language"
+description: "Request support for a new language."
+title: "[Translation Request]: "
+labels: ["translation"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make Event Spotlight Card available in more languages!
+
+        Please check the existing translations and open issues before requesting a new language.
+
+        Event Spotlight Card currently supports English and French.
+
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Which language would you like to add?
+      placeholder: "e.g. Dutch"
+    validations:
+      required: true
+
+  - type: input
+    id: language-code
+    attributes:
+      label: What is the language code?
+      description: Use a lowercase BCP 47 code, such as nl, pt-br, or zh-hant.
+      placeholder: "e.g. nl, pt-br, zh-hant"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: native-speaker
+    attributes:
+      label: Are you a native speaker of this language?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: Additional information
+      description: Any relevant details about the language or regional variant.
+      placeholder: "Optional details..."
+    validations:
+      required: false
