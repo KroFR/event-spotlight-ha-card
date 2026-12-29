@@ -1,0 +1,25 @@
+name: "💡 Feature Request"
+description: Suggest an improvement to Event Spotlight Card
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to improve?
+      description: Describe your use case or the current limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Suggested solution
+      description: How should the card behave?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example or screenshot (optional)
+    validations:
+      required: false
