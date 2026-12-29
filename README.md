@@ -25,7 +25,8 @@ Instead of displaying every event from your calendars, Event Spotlight Card uses
 - Optionally display days without matching events and customize their label, icon, color, and background
 - Six layouts: `Bubble`, `Chips`, `Mushroom`, `Pro`, `Square`, and `Ticker`
 - Eight card arrangements for Chips and Mushroom: `Left`, `Center`, `Right`, `Justified`, `Stretched`, `List`, `2 columns`, and `3 columns`
-- Optional relative date, time, description, location, and calendar source
+- Control date, relative date, year, and time visibility independently, plus description, location, and calendar source
+- Format absolute dates and event times using Home Assistant localization preferences
 - Light and dark mode support, matching Home Assistant's native color scheme
 - English and French localization for both the card and visual editor, with automatic Home Assistant language detection
 - Visual editor: fully configurable through the Lovelace UI editor, no YAML required
@@ -124,8 +125,10 @@ The calendars are only event sources. Event rules decide which events are displa
 | `show_title_icon` | boolean | no | `true` | Show the icon in the card header |
 | `show_card_background` | boolean | no | `true` | Show the outer Home Assistant card background |
 | `ticker_mushroom_shape` | boolean | no | `false` | Ticker only. Replace the pill shape with the standard Mushroom card radius |
-| `ticker_invert_light_colors` | boolean | no | `false` | Ticker only. In Light theme, use the default Home Assistant card background and the light grey secondary background for the date circle |
-| `show_relative_date` | boolean | no | `true` | Show relative dates such as `Today` and `In 3 days` |
+| `ticker_invert_light_colors` | boolean | no | `false` | Ticker only. In light theme, use the default Home Assistant card background and the secondary background for the date circle |
+| `show_date` | boolean | no | `true` | Show event dates |
+| `show_relative_date` | boolean | no | `true` | Show relative dates such as `Today` and `In 3 days` when dates are enabled |
+| `show_year` | boolean | no | `true` | Include the year in absolute dates |
 | `show_time` | boolean | no | `true` | Show event time when available |
 | `show_description` | boolean | no | `false` | Show event description when available |
 | `show_location` | boolean | no | `false` | Show event location when available |
