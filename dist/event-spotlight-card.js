@@ -132,6 +132,10 @@ const TRANSLATIONS = { en: {
     }
   }
 } };
+
+/* ---------------------------------------------------------------------- */
+/* Shared utilities                                                       */
+/* ---------------------------------------------------------------------- */
 // English is always available; other dictionaries are loaded on demand.
 let supportedLanguages = { en: TRANSLATIONS.en.meta.name };
 let manifestRequest = null;
