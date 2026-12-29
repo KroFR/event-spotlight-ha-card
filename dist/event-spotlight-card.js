@@ -2446,11 +2446,31 @@ class EventSpotlightCard extends HTMLElement {
 					);
 				}
 			}
-			.event-pulse {
-				transform-origin: center;
-				will-change: transform;
+			/* Animate the visual surface, not the text or icons. */
+			.event-pulse { position: relative; isolation: isolate; }
+			.event-pulse::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				border-radius: inherit;
+				border: 1px solid var(--divider-color);
+				background: var(--pulse-surface, transparent);
+				pointer-events: none;
+				z-index: -1;
 				animation: event-spotlight-background-pulse 1.8s ease-in-out infinite;
 			}
+			.event-pulse > * { position: relative; }
+			:is(.chips, .mushroom, .square) .event.event-pulse {
+				--pulse-surface: color-mix(in srgb, var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%), var(--event-background-base, var(--ha-card-background, var(--card-background-color))));
+				background: transparent;
+				border-color: transparent;
+			}
+			.pro-event.event-pulse {
+				--pulse-surface: color-mix(in srgb, var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%), var(--ha-card-background, var(--card-background-color)));
+				background: transparent;
+			}
+			.bubble-event-line.event-pulse { --pulse-surface: var(--bubble-row-background, transparent); background: transparent; }
+			.ticker-event.event-pulse { --pulse-surface: var(--ticker-event-background, transparent); background: transparent; }
 			.event-glow {
 				animation: event-spotlight-background-glow 2.4s ease-in-out infinite;
 			}
@@ -2475,26 +2495,10 @@ class EventSpotlightCard extends HTMLElement {
 					transform: translateY(-3px);
 				}
 			}
-			.event-blink.event-pulse {
-				animation:
-					event-spotlight-background-blink 1.2s ease-in-out infinite,
-					event-spotlight-background-pulse 1.8s ease-in-out infinite;
-			}
-			.event-blink.event-glow {
-				animation:
-					event-spotlight-background-blink 1.2s ease-in-out infinite,
-					event-spotlight-background-glow 2.4s ease-in-out infinite;
-			}
-			.event-pulse.event-glow {
-				animation:
-					event-spotlight-background-pulse 1.8s ease-in-out infinite,
-					event-spotlight-background-glow 2.4s ease-in-out infinite;
-			}
+			.event-blink.event-pulse { animation: event-spotlight-background-blink 1.2s ease-in-out infinite; }
+			.event-pulse.event-glow { animation: event-spotlight-background-glow 2.4s ease-in-out infinite; }
 			.event-blink.event-pulse.event-glow {
-				animation:
-					event-spotlight-background-blink 1.2s ease-in-out infinite,
-					event-spotlight-background-pulse 1.8s ease-in-out infinite,
-					event-spotlight-background-glow 2.4s ease-in-out infinite;
+				animation: event-spotlight-background-blink 1.2s ease-in-out infinite, event-spotlight-background-glow 2.4s ease-in-out infinite;
 			}
 			@keyframes event-spotlight-background-pulse {
 				0%, 100% {
@@ -2506,12 +2510,10 @@ class EventSpotlightCard extends HTMLElement {
 			}
 			/* Ticker keeps its existing inset glow on the pseudo-element. */
 			.ticker-event.event-glow { animation: none; }
-			.ticker-event.event-blink.event-glow { animation: event-spotlight-background-blink 1.2s ease-in-out infinite; }
-			.ticker-event.event-pulse.event-glow { animation: event-spotlight-background-pulse 1.8s ease-in-out infinite; }
-			.ticker-event.event-blink.event-pulse.event-glow {
-				animation: event-spotlight-background-blink 1.2s ease-in-out infinite, event-spotlight-background-pulse 1.8s ease-in-out infinite;
-			}
+			.ticker-event.event-blink.event-glow,
+			.ticker-event.event-blink.event-pulse.event-glow { animation: event-spotlight-background-blink 1.2s ease-in-out infinite; }
 			@media (prefers-reduced-motion: reduce) {
+				.event-pulse::before { animation: none; }
 				.event-bounce :is(.event-icon, .pro-icon, .bubble-dot, .ticker-dot) {
 					animation: none;
 				}
