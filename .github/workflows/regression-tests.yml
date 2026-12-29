@@ -25,3 +25,5 @@ jobs:
         run: node --check dist/event-spotlight-card.js
       - name: Run translation tests
         run: node --test tests/translations.test.js
+      - name: Run security tests
+        run: node --test tests/security.test.js
