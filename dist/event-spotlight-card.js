@@ -2645,6 +2645,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 	}
 
 	set hass(hass) {
+		const previousDarkMode = Boolean(this._hass?.themes?.darkMode);
 		const configuredLanguage = this._config?.language || "auto";
 
 		const previousLanguage = this._hass
@@ -2678,6 +2679,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 		this.querySelectorAll("ha-selector, ha-form").forEach((element) => {
 			element.hass = hass;
 		});
+		if (previousDarkMode !== Boolean(hass?.themes?.darkMode)) this._updateTickerInvertState();
 	}
 
 	connectedCallback() {
@@ -4092,6 +4094,14 @@ class EventSpotlightCardEditor extends HTMLElement {
 		);
 	}
 
+	_updateTickerInvertState() {
+		const invertSwitch = this.querySelector('ha-switch[data-config="ticker_invert_light_colors"]');
+		if (!invertSwitch) return;
+		const disabled = Boolean(this._hass?.themes?.darkMode);
+		invertSwitch.disabled = disabled;
+		invertSwitch.closest(".switch-row")?.classList.toggle("date-option-disabled", disabled);
+	}
+
 	_updateDateSwitchState() {
 		const relativeSwitch = this.querySelector('ha-switch[data-config="show_relative_date"]');
 		if (!relativeSwitch) return;
@@ -4129,6 +4139,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 				e.value = value ?? "";
 		});
 		this._updateDateSwitchState();
+		this._updateTickerInvertState();
 	}
 
 	_valueChanged(event) {
