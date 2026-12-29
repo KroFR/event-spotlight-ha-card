@@ -59,6 +59,8 @@
 			"add": "Regel hinzufügen",
 			"empty": "Keine Regeln definiert",
 			"remove": "Regel entfernen",
+			"duplicate": "Regel duplizieren",
+			"copy_suffix": " (Kopie)",
 			"fallback_name": "Regel {n}",
 			"group_rule": "Bedingungen",
 			"group_appearance": "Erscheinungsbild",
