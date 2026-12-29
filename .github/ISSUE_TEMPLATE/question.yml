@@ -1,0 +1,25 @@
+name: "❓ Question / Help"
+description: Ask about using or configuring Event Spotlight Card
+title: "[Question] "
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What would you like help with?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried? (optional)
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Configuration or screenshots (optional)
+      description: Remove personal information and tokens before sharing.
+    validations:
+      required: false
