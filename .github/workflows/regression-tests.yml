@@ -1,0 +1,27 @@
+name: Regression Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  translation-tests:
+    name: Translation Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Generate translation assets for validation
+        run: |
+          node scripts/generate-translation-manifest.cjs --write
+          node scripts/embed-english-translations.cjs --write
+      - name: Check JavaScript syntax
+        run: node --check dist/event-spotlight-card.js
+      - name: Run translation tests
+        run: node --test tests/translations.test.js
