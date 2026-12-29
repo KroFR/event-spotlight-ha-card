@@ -18,7 +18,7 @@ Ideal for waste collections, birthdays, anniversaries, memorials, appointments, 
 
 - **Event filtering:** Include and Exclude rules, text matching, and regular expressions.
 - **Flexible presentation:** Bubble, Chips, Mushroom, Pro, Square, and Ticker layouts, with additional arrangements for Chips and Mushroom.
-- **Visual customization:** Custom labels, icons, colors, and Glow, Bounce, Pulse, or Blink effects.
+- **Visual customization:** Custom labels, icons, independent icon/title/background colors, and Glow, Bounce, Pulse, or Blink effects.
 - **Smart event handling:** Relative dates, configurable visibility, birthday and memorial year markers, and optional empty-day placeholders.
 - **Home Assistant integration:** Visual editor, native date and time preferences, light/dark themes, and English, French, and German translations.
 
