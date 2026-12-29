@@ -1,0 +1,43 @@
+name: "🌍 Report a translation issue"
+description: "Report an incorrect translation or suggest better wording."
+title: "[Translation Issue]: "
+labels: ["translation"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Event Spotlight Card translations!
+
+        Please share the current text and how you think it should be translated.
+        Translation issues can concern both the card and its visual editor.
+
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Which language needs a correction?
+      placeholder: "e.g. French (fr)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: native-speaker
+    attributes:
+      label: Are you a native speaker of this language?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+
+  - type: textarea
+    id: translation-issue
+    attributes:
+      label: Translation issue
+      description: Describe the translation issue and include screenshots or any other information that might help resolve it.
+      placeholder: |
+        Current text:
+        Suggested translation:
+    validations:
+      required: true
