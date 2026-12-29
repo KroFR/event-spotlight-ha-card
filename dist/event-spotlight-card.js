@@ -132,261 +132,96 @@ const TRANSLATIONS = {
 			},
 		},
 	},
-	fr: {
-		meta: {
-			name: "Français",
-		},
-		card: {
-			title: "Prochains événements",
-			loading: "Chargement des événements…",
-			empty: "Aucun événement à afficher",
-			empty_day: "Aucun événement",
-			today: "Aujourd’hui",
-			tomorrow: "Demain",
-			in_days: "Dans {n} jours",
-			all_day: "Toute la journée",
-			years: "{n} ans",
-			error: "Impossible de charger les événements",
-			error_timeout: "La requête du calendrier a expiré. Réessayez.",
-			error_unauthorized: "Impossible d’accéder au calendrier sélectionné avec ce compte utilisateur.",
-			error_connection: "La connexion à Home Assistant a été interrompue.",
-		},
-		editor: {
-			sections: {
-				calendars: "Calendriers",
-				general: "Général",
-				appearance: "Apparence",
-				rules: "Règles d’affichage",
-			},
-			calendars: {
-				add: "Ajouter un calendrier",
-				empty: "Aucun calendrier sélectionné",
-				remove: "Supprimer ce calendrier",
-			},
-			general: {
-				card_title: "Titre de la carte",
-				card_title_placeholder: "Prochains événements",
-				search_range: "Période de recherche (jours)",
-				update_interval: "Actualiser toutes les (minutes)",
-				all_day_hide_time: "Masquer les événements de la journée après",
-				language: "Langue",
-			},
-			appearance: {
-				layout: "Style d’affichage",
-				arrangement: "Organisation des événements",
-				show_header: "Afficher le titre",
-				show_header_icon: "Afficher l’icône du titre",
-				show_card_background: "Afficher le fond de la carte",
-				show_date: "Afficher la date",
-				show_relative_date: "Afficher la date relative",
-				show_year: "Afficher l’année",
-				show_time: "Afficher l’heure",
-				show_description: "Afficher la description",
-				show_location: "Afficher le lieu",
-				show_calendar: "Afficher le nom du calendrier",
-				show_empty_days: "Afficher les jours sans événement",
-				show_empty_state: "Afficher le message Aucun événement",
-				mushroom_shape: "Utiliser le style Mushroom",
-				invert_light_colors: "Inverser les couleurs en thème clair",
-			},
-			rules: {
-				add: "Ajouter une règle",
-				empty: "Aucune règle définie",
-				remove: "Supprimer cette règle",
-				fallback_name: "Règle {n}",
-				group_rule: "Conditions",
-				group_appearance: "Apparence",
-				group_behavior: "Affichage",
-				group_highlight: "Animation",
-				rule_name: "Nom de la règle",
-				rule_name_placeholder: "Nom facultatif",
-				action: "Action",
-				field: "Rechercher dans",
-				match: "Condition",
-				value: "Texte recherché",
-				value_placeholder: "Saisissez le texte à rechercher",
-				label: "Nom affiché",
-				label_placeholder: "Remplacer le nom de l’événement",
-				icon: "Icône",
-				color: "Couleur",
-				icon_background: "Afficher la couleur derrière l’icône",
-				card_background: "Afficher la couleur en arrière-plan",
-				next_match_only: "Afficher uniquement le prochain événement",
-				timed_event_hide: "Masquer l’événement",
-				blink: "Faire clignoter",
-				pulse: "Faire pulser",
-				glow: "Halo lumineux",
-				bounce: "Rebond",
-				start_before: "Avant le début de l’événement",
-				minutes: "Minutes",
-				hours: "Heures",
-				all_day_blink: "Pour les événements de la journée, l’heure de masquage est utilisée comme heure de référence.",
-				all_day_pulse: "Pour les événements de la journée, l’heure de masquage est utilisée comme heure de référence.",
-				all_day_glow: "Pour les événements de la journée, l’heure de masquage est utilisée comme heure de référence.",
-				all_day_bounce: "Pour les événements de la journée, l’heure de masquage est utilisée comme heure de référence.",
-			},
-			options: {
-				auto: "Automatique",
-				include: "Afficher",
-				exclude: "Masquer",
-				summary: "Titre",
-				empty_day: "Jour sans événement",
-				description: "Description",
-				location: "Lieu",
-				calendar: "Calendrier",
-				contains: "Contient",
-				equals: "Correspond exactement à",
-				starts_with: "Commence par",
-				ends_with: "Se termine par",
-				regex: "Expression régulière",
-				left: "À gauche",
-				center: "Centré",
-				right: "À droite",
-				justified: "Justifié",
-				stretched: "Étendu",
-				list: "Liste",
-				two_columns: "2 colonnes",
-				three_columns: "3 colonnes",
-				timed_event_hide_start: "Au début de l’événement",
-				timed_event_hide_end: "À la fin de l’événement",
-			},
-		},
-	},
-	de: {
-		meta: {
-			name: "Deutsch",
-		},
-		card: {
-			title: "Anstehende Ereignisse",
-			loading: "Ereignisse werden geladen…",
-			empty: "Keine Ereignisse",
-			empty_day: "Keine Ereignisse",
-			today: "Heute",
-			tomorrow: "Morgen",
-			in_days: "In {n} Tagen",
-			all_day: "Ganztägig",
-			years: "{n} J.",
-			error: "Ereignisse können nicht geladen werden",
-			error_timeout: "Zeitüberschreitung bei Kalenderanfrage. Bitte erneut versuchen.",
-			error_unauthorized: "Ausgewählter Kalender kann mit diesem Account nicht geöffnet werden.",
-			error_connection: "Verbindung zum Home Assistant unterbrochen.",
-		},
-		editor: {
-			sections: {
-				calendars: "Kalender",
-				general: "Allgemein",
-				appearance: "Erscheinungsbild",
-				rules: "Anzeigeregeln",
-			},
-			calendars: {
-				add: "Kalender hinzufügen",
-				empty: "Kein Kalender ausgewählt",
-				remove: "Kalender entfernen",
-			},
-			general: {
-				card_title: "Titel",
-				card_title_placeholder: "Anstehende Ereignisse",
-				search_range: "Suchbereich (Tage)",
-				update_interval: "Aktualisierung alle (Minuten)",
-				all_day_hide_time: "Ganztägige Ereignisse ausblenden nach",
-				language: "Sprache",
-			},
-			appearance: {
-				layout: "Anzeigestil",
-				arrangement: "Anordnung",
-				show_header: "Titel anzeigen",
-				show_header_icon: "Titelsymbol anzeigen",
-				show_card_background: "Kartenhintergrund anzeigen",
-				show_date: "Datum anzeigen",
-				show_relative_date: "Relatives Datum anzeigen",
-				show_year: "Jahr anzeigen",
-				show_time: "Uhrzeit anzeigen",
-				show_description: "Beschreibung anzeigen",
-				show_location: "Ort anzeigen",
-				show_calendar: "Kalendernamen anzeigen",
-				show_empty_days: "Tage ohne Ereignisse anzeigen",
-				show_empty_state: "Hinweis bei fehlenden Ereignissen anzeigen",
-				mushroom_shape: "Mushroom-Stil verwenden",
-				invert_light_colors: "Farben in hellem Thema invertieren",
-			},
-			rules: {
-				add: "Regel hinzufügen",
-				empty: "Keine Regeln definiert",
-				remove: "Regel entfernen",
-				fallback_name: "Regel {n}",
-				group_rule: "Bedingungen",
-				group_appearance: "Erscheinungsbild",
-				group_behavior: "Anzeige",
-				group_highlight: "Animation",
-				rule_name: "Regelname",
-				rule_name_placeholder: "Optionaler Name",
-				action: "Aktion",
-				field: "Suchen in",
-				match: "Bedingung",
-				value: "Suchtext",
-				value_placeholder: "Text, nach dem gesucht wird",
-				label: "Anzeigename",
-				label_placeholder: "Ereignistext ersetzen durch",
-				icon: "Icon",
-				color: "Farbe",
-				icon_background: "Icon einfärben",
-				card_background: "Kartenhintergrund einfärben",
-				next_match_only: "Nur das nächste Ereignis anzeigen",
-				timed_event_hide: "Ereignis ausblenden",
-				blink: "Blinken",
-				pulse: "Pulsieren",
-				glow: "Glühen",
-				bounce: "Springen",
-				start_before: "vor dem Ereignisstart",
-				minutes: "Minuten",
-				hours: "Stunden",
-				all_day_blink: "Für ganztägige Ereignisse wird der Zeitpunkt zum Verstecken des Ereignisses genutzt.",
-				all_day_pulse: "Für ganztägige Ereignisse wird der Zeitpunkt zum Verstecken des Ereignisses genutzt.",
-				all_day_glow: "Für ganztägige Ereignisse wird der Zeitpunkt zum Verstecken des Ereignisses genutzt.",
-				all_day_bounce: "Für ganztägige Ereignisse wird der Zeitpunkt zum Verstecken des Ereignisses genutzt.",
-			},
-			options: {
-				auto: "Auto",
-				include: "Anzeigen",
-				exclude: "Ausblenden",
-				summary: "Titel",
-				empty_day: "Tag ohne Ereignisse",
-				description: "Beschreibung",
-				location: "Ort",
-				calendar: "Kalender",
-				contains: "Beinhaltet",
-				equals: "Stimmt exakt überein",
-				starts_with: "Beginnt mit",
-				ends_with: "Endet mit",
-				regex: "Regulärer Ausdruck",
-				left: "Links",
-				center: "Mitte",
-				right: "Rechts",
-				justified: "Block",
-				stretched: "Verteilt",
-				list: "Liste",
-				two_columns: "2 Spalten",
-				three_columns: "3 Spalten",
-				timed_event_hide_start: "Bei Ereignisbeginn",
-				timed_event_hide_end: "Bei Ereignisende",
-			},
-		},
-	},
-
 };
 
+/* ---------------------------------------------------------------------- */
+/* Shared utilities                                                       */
+/* ---------------------------------------------------------------------- */
+
+// English is always available; other dictionaries are loaded on demand.
+let supportedLanguages = { en: TRANSLATIONS.en.meta.name };
+let manifestRequest = null;
+const loadedTranslations = new Map([["en", TRANSLATIONS.en]]);
+const translationRequests = new Map();
+const translationRetryAfter = new Map();
+const translationScriptUrl = document.currentScript?.src
+	|| [...document.scripts].find((script) => /\/event-spotlight-card(?:[.-][^/]*)?\.js(?:[?#]|$)/.test(script.src))?.src
+	|| null;
+
+function loadManifest() {
+	if (!manifestRequest) manifestRequest = (async () => {
+		if (!translationScriptUrl) throw new Error("Unable to locate card script URL");
+		const response = await fetch(new URL("./translations/manifest.json", translationScriptUrl));
+		if (!response.ok) throw new Error(`Manifest HTTP ${response.status}`);
+		const manifest = await response.json();
+		if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) throw new Error("Invalid translation manifest");
+		const languages = { en: TRANSLATIONS.en.meta.name };
+		for (const [code, name] of Object.entries(manifest)) {
+		  if (/^[a-z]{2,3}(?:-[a-z0-9]+)*$/.test(code) && typeof name === "string" && name.trim()) languages[code] = name;
+		}
+		supportedLanguages = languages;
+		return languages;
+	})().catch((error) => {
+		console.warn("[event-spotlight-card][i18n] Unable to load manifest", error);
+		return supportedLanguages;
+	});
+	return manifestRequest;
+}
+
+function isValidTranslationDictionary(dictionary) {
+	const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+	const placeholders = (text) => [...text.matchAll(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g)].map((m) => m[1]).sort().join("|");
+	const validate = (value, reference) => {
+		if (typeof reference === "string") return typeof value === "string" && placeholders(value) === placeholders(reference);
+		if (!object(value) || !object(reference)) return false;
+		return Object.keys(reference).every((key) => Object.hasOwn(value, key) && validate(value[key], reference[key]))
+		  && Object.keys(value).every((key) => Object.hasOwn(reference, key));
+	};
+	return object(dictionary) && object(dictionary.meta) && typeof dictionary.meta.name === "string"
+		&& Boolean(dictionary.meta.name.trim()) && validate(dictionary, TRANSLATIONS.en);
+}
+
+function loadLanguage(language) {
+	if (language === "en" || !Object.hasOwn(supportedLanguages, language)) return Promise.resolve(TRANSLATIONS.en);
+	if (loadedTranslations.has(language)) return Promise.resolve(loadedTranslations.get(language));
+	if (Date.now() < (translationRetryAfter.get(language) || 0)) return Promise.resolve(TRANSLATIONS.en);
+	if (!translationRequests.has(language)) {
+		const request = (async () => {
+		if (!translationScriptUrl) throw new Error("Unable to locate card script URL");
+		const response = await fetch(new URL(`./translations/${language}.json`, translationScriptUrl));
+		if (!response.ok) throw new Error(`Translation HTTP ${response.status}`);
+		const dictionary = await response.json();
+		if (!isValidTranslationDictionary(dictionary)) throw new Error("Invalid translation dictionary");
+		loadedTranslations.set(language, dictionary);
+		translationRetryAfter.delete(language);
+		return dictionary;
+		})().catch((error) => {
+		console.warn(`[event-spotlight-card][i18n] Unable to load ${language}`, error);
+		translationRetryAfter.set(language, Date.now() + 30000);
+		return TRANSLATIONS.en;
+		}).finally(() => translationRequests.delete(language));
+		translationRequests.set(language, request);
+	}
+	return translationRequests.get(language);
+}
+
 function resolveLanguage(hass, configuredLanguage = "auto") {
-	if (configuredLanguage !== "auto" && TRANSLATIONS[configuredLanguage]) return configuredLanguage;
-	const language = (hass?.locale?.language || hass?.language || "en").toLowerCase().split("-")[0];
-	return TRANSLATIONS[language] ? language : "en";
+	const normalize = (value) => String(value || "").trim().replace(/_/g, "-").toLowerCase();
+	const tag = normalize(configuredLanguage) !== "auto" && normalize(configuredLanguage)
+		? normalize(configuredLanguage) : normalize(hass?.locale?.language || hass?.language || "en");
+	if (Object.hasOwn(supportedLanguages, tag)) return tag;
+	const base = tag.split("-")[0];
+	return Object.hasOwn(supportedLanguages, base) ? base : "en";
+}
+
+function prepareLanguage(hass, configuredLanguage) {
+	return loadManifest().then(() => loadLanguage(resolveLanguage(hass, configuredLanguage)));
 }
 
 function translate(language, path, replacements = {}) {
 	const readPath = (source) => path.split(".").reduce((value, key) => value?.[key], source);
-	let text = readPath(TRANSLATIONS[language]) ?? readPath(TRANSLATIONS.en) ?? path;
-	Object.entries(replacements).forEach(([key, value]) => {
-		text = String(text).replaceAll(`{${key}}`, String(value));
-	});
+	let text = readPath(loadedTranslations.get(language)) ?? readPath(TRANSLATIONS.en) ?? path;
+	for (const [key, value] of Object.entries(replacements)) text = String(text).replaceAll(`{${key}}`, String(value));
 	return String(text);
 }
 
@@ -477,6 +312,7 @@ class EventSpotlightCard extends HTMLElement {
 	}
 
 	connectedCallback() {
+		this._syncLanguage();
 		if (!this._config || !this._hass) return;
 
 		this._scheduleUpdate();
@@ -513,6 +349,7 @@ class EventSpotlightCard extends HTMLElement {
 			...config,
 			calendars,
 		};
+		this._syncLanguage();
 
 		const nextLoadKey = this._dataLoadKey(this._config);
 
@@ -553,6 +390,7 @@ class EventSpotlightCard extends HTMLElement {
 		);
 
 		this._hass = hass;
+		this._syncLanguage();
 
 		if (!this.shadowRoot) {
 			this.attachShadow({ mode: "open" });
@@ -623,6 +461,17 @@ class EventSpotlightCard extends HTMLElement {
 			config?.days ?? EventSpotlightCard.FIELD_DEFAULTS.days,
 			rules,
 		]);
+	}
+
+	_syncLanguage() {
+		const request = (this._languageRequest = (this._languageRequest || 0) + 1);
+		prepareLanguage(this._hass, this._config?.language || "auto").then(() => {
+			if (request !== this._languageRequest || !this.isConnected || !this._config || !this._hass) return;
+			const language = this._lang();
+			const dictionary = loadedTranslations.get(language) || TRANSLATIONS.en;
+			if (this._renderedLanguage === language && this._renderedDictionary === dictionary) return;
+			this._render();
+		});
 	}
 
 	_lang() {
@@ -1796,6 +1645,8 @@ class EventSpotlightCard extends HTMLElement {
 				</div>
 			</ha-card>`;
 
+		this._renderedLanguage = lang;
+		this._renderedDictionary = loadedTranslations.get(lang) || TRANSLATIONS.en;
 		this._applyDynamicStyles(visibleEvents, layout);
 		if (layout === "ticker") this._startTicker();
 		else this._stopTicker();
@@ -2754,6 +2605,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 				this._config?.language !== nextConfig.language;
 
 			this._config = nextConfig;
+		this._syncLanguage();
 			this._lastEmittedConfigKey = null;
 
 			if (languageChanged) {
@@ -2778,6 +2630,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 			previousConfig.language !== nextConfig.language;
 
 		this._config = nextConfig;
+		this._syncLanguage();
 
 		if (!this._rendered || structureChanged) {
 			this._render();
@@ -2801,6 +2654,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 			: null;
 
 		this._hass = hass;
+		this._syncLanguage();
 
 		const currentLanguage = resolveLanguage(hass, configuredLanguage);
 
@@ -2828,11 +2682,39 @@ class EventSpotlightCardEditor extends HTMLElement {
 	}
 
 	connectedCallback() {
+		this._syncLanguage();
 		if (!this._rendered && this._config) {
 			this._render();
 			this._rendered = true;
 			this._updateValues();
 		}
+	}
+
+	_syncLanguage() {
+		const request = (this._languageRequest = (this._languageRequest || 0) + 1);
+		prepareLanguage(this._hass, this._config?.language || "auto").then(() => {
+			if (request !== this._languageRequest || !this.isConnected || !this._config) return;
+			const language = this._lang();
+			const dictionary = loadedTranslations.get(language) || TRANSLATIONS.en;
+			if (this._renderedLanguage !== language || this._renderedDictionary !== dictionary) {
+				const active = document.activeElement;
+				if (active && this.contains(active) && (active.tagName === "INPUT" || active.tagName === "TEXTAREA")) return;
+				this._render();
+				this._rendered = true;
+				this._updateValues();
+			}
+			this._updateLanguageSelector();
+		});
+	}
+
+	_updateLanguageSelector() {
+		const selector = this.querySelector('ha-selector[data-config="language"]');
+		if (!selector) return;
+		selector.selector = { select: { mode: "dropdown", options: [
+			{ value: "auto", label: this._t("options.auto") },
+			...Object.entries(supportedLanguages).map(([value, label]) => ({ value, label })),
+		] } };
+		selector.value = this._config?.language || "auto";
 	}
 
 	_lang() {
@@ -3572,6 +3454,8 @@ class EventSpotlightCardEditor extends HTMLElement {
 		this._initializeAppearanceOrder();
 		this._initializeRules();
 		this._initializeSectionState();
+		this._renderedLanguage = this._lang();
+		this._renderedDictionary = loadedTranslations.get(this._renderedLanguage) || TRANSLATIONS.en;
 		if (Number.isInteger(this._pendingOpenRuleIndex)) {
 			const pendingRow = this.querySelector(`[data-rule-index="${this._pendingOpenRuleIndex}"]`);
 			if (pendingRow) pendingRow.open = true;
@@ -4182,9 +4066,9 @@ class EventSpotlightCardEditor extends HTMLElement {
 						mode: "dropdown",
 						options: [
 							{ value: "auto", label: this._t("options.auto") },
-							...Object.entries(TRANSLATIONS).map(([code, language]) => ({
+							...Object.entries(supportedLanguages).map(([code, name]) => ({
 								value: code,
-								label: language.meta?.name || code,
+								label: name,
 							})),
 						],
 					},
