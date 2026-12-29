@@ -1,4 +1,4 @@
-# Configuration
+# ⚙️ Configuration
 
 [← Back to README](../README.md)
 
