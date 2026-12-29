@@ -59,6 +59,8 @@
 			"add": "Add a rule",
 			"empty": "No rules defined",
 			"remove": "Remove this rule",
+			"duplicate": "Duplicate rule",
+			"copy_suffix": " (Copy)",
 			"fallback_name": "Rule {n}",
 			"group_rule": "Conditions",
 			"group_appearance": "Appearance",
