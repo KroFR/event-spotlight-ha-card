@@ -457,6 +457,9 @@ class EventSpotlightCard extends HTMLElement {
 	}
 
 	getGridOptions() {
+		if ((this._config?.layout || EventSpotlightCard.FIELD_DEFAULTS.layout) === "square") {
+			return { columns: 12, rows: "auto", min_columns: 3 };
+		}
 		return {
 			columns: 12,
 			rows: "auto",
@@ -2063,19 +2066,23 @@ class EventSpotlightCard extends HTMLElement {
 			/* ------------------------------------------------------------------ */
 			.events.square {
 				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+				grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
+				box-sizing: border-box;
+				min-width: 0;
 				width: 100%;
 				gap: 8px;
 			}
 			.square .event {
 				display: flex;
+				box-sizing: border-box;
 				align-items: center;
 				justify-content: center;
 				flex-direction: column;
-				gap: 10px;
+				gap: 6px;
 				min-width: 0;
-				min-height: 100px;
-				padding: 10px;
+				width: 100%;
+				min-height: 0;
+				padding: 8px 6px;
 				border: 1px solid var(--divider-color);
 				border-radius: 12px;
 				text-align: center;
@@ -2101,6 +2108,7 @@ class EventSpotlightCard extends HTMLElement {
 			}
 			.square .event-text {
 				min-width: 0;
+				max-width: 100%;
 			}
 			.square .event-title {
 				overflow: hidden;
@@ -2481,9 +2489,6 @@ class EventSpotlightCard extends HTMLElement {
 				color: var(--error-color, #f44336);
 			}
 			@media (max-width: 400px) {
-				.events.square {
-					grid-template-columns: repeat(2, minmax(0, 1fr));
-				}
 				.mushroom .event {
 					max-width: 100%;
 				}
