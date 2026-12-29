@@ -2456,10 +2456,10 @@ class EventSpotlightCard extends HTMLElement {
 			}
 			@keyframes event-spotlight-background-glow {
 				0%, 100% {
-					box-shadow: 0 0 4px color-mix(in srgb, var(--event-highlight-color, var(--primary-color)) 30%, transparent);
+					box-shadow: inset 0 0 4px color-mix(in srgb, var(--event-highlight-color, var(--primary-color)) 30%, transparent);
 				}
 				50% {
-					box-shadow: 0 0 12px color-mix(in srgb, var(--event-highlight-color, var(--primary-color)) 55%, transparent);
+					box-shadow: inset 0 0 12px color-mix(in srgb, var(--event-highlight-color, var(--primary-color)) 55%, transparent);
 				}
 			}
 			.event-bounce :is(.event-icon, .pro-icon, .bubble-dot, .ticker-dot) {
@@ -2501,13 +2501,25 @@ class EventSpotlightCard extends HTMLElement {
 					transform: scale(1);
 				}
 				50% {
-					transform: scale(1.03);
+					transform: scale(0.97);
 				}
+			}
+			/* Ticker keeps its existing inset glow on the pseudo-element. */
+			.ticker-event.event-glow { animation: none; }
+			.ticker-event.event-blink.event-glow { animation: event-spotlight-background-blink 1.2s ease-in-out infinite; }
+			.ticker-event.event-pulse.event-glow { animation: event-spotlight-background-pulse 1.8s ease-in-out infinite; }
+			.ticker-event.event-blink.event-pulse.event-glow {
+				animation: event-spotlight-background-blink 1.2s ease-in-out infinite, event-spotlight-background-pulse 1.8s ease-in-out infinite;
 			}
 			@media (prefers-reduced-motion: reduce) {
 				.event-bounce :is(.event-icon, .pro-icon, .bubble-dot, .ticker-dot) {
 					animation: none;
 				}
+				.ticker-event.event-pulse,
+				.ticker-event.event-blink.event-glow,
+				.ticker-event.event-pulse.event-glow,
+				.ticker-event.event-blink.event-pulse,
+				.ticker-event.event-blink.event-pulse.event-glow,
 				.event-blink,
 				.event-pulse,
 				.event-glow {
