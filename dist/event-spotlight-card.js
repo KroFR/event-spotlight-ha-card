@@ -91,6 +91,10 @@ const TRANSLATIONS = {
 				label_placeholder: "Replace the event name",
 				icon: "Icon",
 				color: "Color",
+				advanced_colors: "Advanced colors",
+				icon_color: "Icon color",
+				text_color: "Text color",
+				background_color: "Background color",
 				icon_background: "Show color behind the icon",
 				card_background: "Show color in the background",
 				next_match_only: "Only show the next matching event",
@@ -700,6 +704,9 @@ class EventSpotlightCard extends HTMLElement {
 			label: baseLabel,
 			icon: this._safeIcon(rule?.icon || event.default_icon),
 			color: this._resolveUiColor(rule?.color),
+			icon_color: this._resolveUiColor(rule?.icon_color || rule?.color),
+			background_color: this._resolveUiColor(rule?.background_color || rule?.color),
+			text_color: rule?.text_color ? this._resolveUiColor(rule.text_color) : "var(--primary-text-color)",
 			show_icon_background_color:
 				rule?.show_icon_background_color !== false,
 			show_background_color:
@@ -1236,7 +1243,7 @@ class EventSpotlightCard extends HTMLElement {
 	_applyDynamicStyles(events, layout) {
 		if (!this.shadowRoot || !events.length) return;
 		const applyBlinkColor = (element, event) => {
-			if (element && event) element.style.setProperty("--event-highlight-color", event.color);
+			if (element && event) element.style.setProperty("--event-highlight-color", event.background_color);
 		};
 
 		if (layout === "ticker") {
@@ -1247,12 +1254,12 @@ class EventSpotlightCard extends HTMLElement {
 				applyBlinkColor(row, event);
 				row.style.setProperty(
 					"--ticker-dot-color",
-					event.show_icon_background_color ? event.color : "#0288d1",
+					event.show_icon_background_color ? event.icon_color : "#0288d1",
 				);
 				row.style.setProperty(
 					"--ticker-event-background",
 					event.show_background_color
-						? `color-mix(in srgb, ${event.color} 9%, transparent)`
+						? `color-mix(in srgb, ${event.background_color} 9%, transparent)`
 						: "transparent",
 				);
 			});
@@ -1266,12 +1273,12 @@ class EventSpotlightCard extends HTMLElement {
 				applyBlinkColor(row, event);
 				row.style.setProperty(
 					"--bubble-dot-color",
-					event.show_icon_background_color ? event.color : "var(--primary-color)",
+					event.show_icon_background_color ? event.icon_color : "var(--primary-color)",
 				);
 				row.style.setProperty(
 					"--bubble-row-background",
 					event.show_background_color
-						? `color-mix(in srgb, ${event.color} 9%, var(--ha-card-background, var(--card-background-color)))`
+						? `color-mix(in srgb, ${event.background_color} 9%, var(--ha-card-background, var(--card-background-color)))`
 						: "transparent",
 				);
 			});
@@ -1284,7 +1291,10 @@ class EventSpotlightCard extends HTMLElement {
 			const event = events[index];
 			if (!event) return;
 			applyBlinkColor(card, event);
-			card.style.setProperty("--event-color", event.color);
+			card.style.setProperty("--event-color", event.icon_color);
+			card.style.setProperty("--event-icon-color", event.icon_color);
+			card.style.setProperty("--event-background-color", event.background_color);
+			card.style.setProperty("--event-title-color", event.text_color);
 			card.style.setProperty(
 				"--event-background-mix",
 				event.show_background_color ? "9%" : "0%",
@@ -1296,7 +1306,7 @@ class EventSpotlightCard extends HTMLElement {
 				);
 				card.style.setProperty(
 					"--event-border-color",
-					event.show_background_color ? event.color : "var(--divider-color)",
+					event.show_background_color ? event.background_color : "var(--divider-color)",
 				);
 			}
 		});
@@ -1446,7 +1456,7 @@ class EventSpotlightCard extends HTMLElement {
 					const dateMeta = dateTime.length
 						? `<span class="ticker-meta">${this._escape(dateTime.join(" · "))}${this._anniversaryMeta(event)}</span>`
 						: "";
-					return `<div class="ticker-event${this._highlightClasses(event) ? ` ${this._highlightClasses(event)}` : ""}"><span class="ticker-dot"></span><span class="ticker-title">${this._escape(event.label)}</span>${detailItems ? `<span class="ticker-details">${detailItems}</span>` : ""}${dateMeta}</div>`;
+					return `<div class="ticker-event${this._highlightClasses(event) ? ` ${this._highlightClasses(event)}` : ""}"><span class="ticker-dot"></span><span class="ticker-title" style="color:${this._escape(event.text_color)}">${this._escape(event.label)}</span>${detailItems ? `<span class="ticker-details">${detailItems}</span>` : ""}${dateMeta}</div>`;
 				}).join("");
 				const tickerClasses = [
 					"ticker-card",
@@ -1482,9 +1492,9 @@ class EventSpotlightCard extends HTMLElement {
 							}
 						}
 						const relativeDate = showDate && showRelativeDate ? this._relativeDateLabel(event, lang) : "";
-						const dotColor = event.show_icon_background_color ? event.color : "var(--primary-color)";
+						const dotColor = event.show_icon_background_color ? event.icon_color : "var(--primary-color)";
 						const rowBackground = event.show_background_color
-							? `color-mix(in srgb, ${event.color} 9%, var(--ha-card-background, var(--card-background-color)))`
+							? `color-mix(in srgb, ${event.background_color} 9%, var(--ha-card-background, var(--card-background-color)))`
 							: "transparent";
 						const extraBlocks = {
 							description: (this._config.show_description ?? EventSpotlightCard.FIELD_DEFAULTS.show_description) && event.description
@@ -1499,7 +1509,7 @@ class EventSpotlightCard extends HTMLElement {
 							.map((key) => extraBlocks[key] || "")
 							.join("");
 						return `<div class="bubble-event-line${this._highlightClasses(event) ? ` ${this._highlightClasses(event)}` : ""}">
-							<div class="bubble-main"><span class="bubble-dot"></span>${bubbleTime ? `<span class="bubble-time">${this._escape(bubbleTime)}</span>` : ""}<span class="event-title bubble-title">${this._escape(event.label)}${relativeDate ? ` <span class="bubble-relative">(${this._escape(relativeDate)})${this._anniversaryMeta(event)}</span>` : this._anniversaryMeta(event)}</span></div>
+							<div class="bubble-main"><span class="bubble-dot"></span>${bubbleTime ? `<span class="bubble-time">${this._escape(bubbleTime)}</span>` : ""}<span class="event-title bubble-title" style="--event-title-color:${this._escape(event.text_color)}">${this._escape(event.label)}${relativeDate ? ` <span class="bubble-relative">(${this._escape(relativeDate)})${this._anniversaryMeta(event)}</span>` : this._anniversaryMeta(event)}</span></div>
 							${extras ? `<div class="bubble-extra">${extras}</div>` : ""}
 						</div>`;
 					}).join("");
@@ -1558,7 +1568,7 @@ class EventSpotlightCard extends HTMLElement {
 						const backgroundMix = event.show_background_color ? "9%" : "0%";
 
 						return `<div class="${eventClasses}">
-							<div class="event-title pro-title"><span class="pro-icon"><ha-icon icon="${this._escape(event.icon)}"></ha-icon></span>${this._escape(event.label)}</div>
+							<div class="event-title pro-title" style="--event-title-color:${this._escape(event.text_color)};--event-icon-color:${this._escape(event.icon_color)}"><span class="pro-icon"><ha-icon icon="${this._escape(event.icon)}"></ha-icon></span>${this._escape(event.label)}</div>
 							<div class="pro-details">${orderedDetails}</div>
 						</div>`;
 					}).join("");
@@ -1813,9 +1823,10 @@ class EventSpotlightCard extends HTMLElement {
 				font-weight: 600;
 				white-space: nowrap;
 				text-overflow: ellipsis;
-				color: var(--primary-text-color);
+				color: var(--event-title-color, var(--primary-text-color));
 			}
 			.bubble-relative {
+				color: var(--secondary-text-color);
 				font-size: 14px;
 				font-weight: 500;
 				color: var(--secondary-text-color);
@@ -1850,7 +1861,7 @@ class EventSpotlightCard extends HTMLElement {
 				border-radius: 999px;
 				background: color-mix(
 					in srgb,
-					var(--event-color) var(--event-background-mix, 9%),
+					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
 					var(--event-background-base, var(--ha-card-background, var(--card-background-color)))
 				);
 			}
@@ -1863,7 +1874,7 @@ class EventSpotlightCard extends HTMLElement {
 				flex-shrink: 0;
 				border-radius: 50%;
 				color: var(--event-color);
-				background: color-mix(in srgb, var(--event-color) 18%, transparent);
+				background: color-mix(in srgb, var(--event-icon-color, var(--event-color)) 18%, transparent);
 			}
 			.chips .event.no-icon-background-color .event-icon {
 				background: transparent;
@@ -1883,7 +1894,7 @@ class EventSpotlightCard extends HTMLElement {
 				font-weight: 500;
 				white-space: nowrap;
 				text-overflow: ellipsis;
-				color: var(--primary-text-color);
+				color: var(--event-title-color, var(--primary-text-color));
 			}
 			.chips .event-date,
 			.chips .event-detail {
@@ -1922,7 +1933,7 @@ class EventSpotlightCard extends HTMLElement {
 				border-radius: var(--ha-card-border-radius, 12px);
 				background: color-mix(
 					in srgb,
-					var(--event-color) var(--event-background-mix, 9%),
+					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
 					var(--event-background-base, var(--ha-card-background, var(--card-background-color)))
 				);
 				box-shadow: var(--ha-card-box-shadow, none);
@@ -1936,7 +1947,7 @@ class EventSpotlightCard extends HTMLElement {
 				flex-shrink: 0;
 				border-radius: 50%;
 				color: var(--event-color);
-				background: color-mix(in srgb, var(--event-color) 18%, transparent);
+				background: color-mix(in srgb, var(--event-icon-color, var(--event-color)) 18%, transparent);
 			}
 			.mushroom .event.no-icon-background-color .event-icon {
 				background: transparent;
@@ -1956,7 +1967,7 @@ class EventSpotlightCard extends HTMLElement {
 				font-weight: 600;
 				white-space: nowrap;
 				text-overflow: ellipsis;
-				color: var(--primary-text-color);
+				color: var(--event-title-color, var(--primary-text-color));
 			}
 			.mushroom .event-date,
 			.mushroom .event-detail {
@@ -2024,7 +2035,7 @@ class EventSpotlightCard extends HTMLElement {
 				border-radius: 0;
 				background: color-mix(
 					in srgb,
-					var(--event-color) var(--event-background-mix, 9%),
+					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
 					var(--ha-card-background, var(--card-background-color))
 				);
 			}
@@ -2044,7 +2055,7 @@ class EventSpotlightCard extends HTMLElement {
 				font-weight: 600;
 				white-space: nowrap;
 				text-overflow: ellipsis;
-				color: var(--primary-text-color);
+				color: var(--event-title-color, var(--primary-text-color));
 			}
 			.pro-icon {
 				display: inline-flex;
@@ -2054,14 +2065,14 @@ class EventSpotlightCard extends HTMLElement {
 				height: 24px;
 				flex-shrink: 0;
 				border-radius: 50%;
-				background: color-mix(in srgb, var(--event-color) 18%, transparent);
+				background: color-mix(in srgb, var(--event-icon-color, var(--event-color)) 18%, transparent);
 			}
 			.pro-event.no-icon-background-color .pro-icon {
 				background: transparent;
 			}
 			.pro-title ha-icon {
 				--mdc-icon-size: 16px;
-				color: var(--event-color);
+				color: var(--event-icon-color, var(--event-color));
 			}
 			.pro-details {
 				display: grid;
@@ -2120,7 +2131,7 @@ class EventSpotlightCard extends HTMLElement {
 				text-align: center;
 				background: color-mix(
 					in srgb,
-					var(--event-color) var(--event-background-mix, 9%),
+					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
 					var(--event-background-base, var(--ha-card-background, var(--card-background-color)))
 				);
 			}
@@ -2133,7 +2144,7 @@ class EventSpotlightCard extends HTMLElement {
 				flex-shrink: 0;
 				border-radius: 50%;
 				color: var(--event-color);
-				background: color-mix(in srgb, var(--event-color) 18%, transparent);
+				background: color-mix(in srgb, var(--event-icon-color, var(--event-color)) 18%, transparent);
 			}
 			.square .event.no-icon-background-color .event-icon {
 				background: transparent;
@@ -2148,7 +2159,7 @@ class EventSpotlightCard extends HTMLElement {
 				font-weight: 600;
 				white-space: nowrap;
 				text-overflow: ellipsis;
-				color: var(--primary-text-color);
+				color: var(--event-title-color, var(--primary-text-color));
 			}
 			.square .event-date,
 			.square .event-detail {
@@ -2873,6 +2884,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 							<div class="rule-editor-group-title">${this._t("rules.group_appearance")}</div>
 							<label>${this._t("rules.label")}<input data-rule-key="label" type="text" value="${label}" placeholder="${this._t("rules.label_placeholder")}"></label>
 							<ha-form class="rule-appearance-form" data-rule-form="${index}"></ha-form>
+							<details class="rule-advanced-colors"><summary><ha-icon icon="mdi:palette-outline"></ha-icon><span>${this._t("rules.advanced_colors")}</span></summary><ha-form data-rule-colors="${index}"></ha-form></details>
 							<div class="rule-color-options"><label class="compact-option"><span>${this._t("rules.icon_background")}</span><ha-switch data-rule-option="show_icon_background_color" ${rule.show_icon_background_color !== false ? "checked" : ""}></ha-switch></label><label class="compact-option"><span>${this._t("rules.card_background")}</span><ha-switch data-rule-option="show_background_color" ${rule.show_background_color !== false ? "checked" : ""}></ha-switch></label></div>
 						</section>
 						<section class="rule-editor-group${field === "empty_day" ? " hidden" : ""}">
@@ -2950,7 +2962,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 			return "#64748b";
 		}
 
-		const color = String(rule?.color || "").trim();
+		const color = String(rule?.icon_color || rule?.color || "").trim();
 		if (!color) {
 			return "var(--primary-color)";
 		}
@@ -2984,6 +2996,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 			.map((rule, index) => this._ruleRow(rule, index))
 			.join("");
 
+		const openAdvanced = [...this.querySelectorAll(".rule-advanced-colors[open]")].map((el) => Number(el.closest("[data-rule-index]")?.dataset.ruleIndex));
 		this.innerHTML = `
 			<style>
 				.editor {
@@ -3274,6 +3287,11 @@ class EventSpotlightCardEditor extends HTMLElement {
 					line-height: 1.35;
 				}
 
+				.rule-advanced-colors { margin-top: 10px; border: 1px solid var(--divider-color); border-radius: 8px; background: var(--secondary-background-color); overflow: hidden; }
+				.rule-advanced-colors summary { display: flex; align-items: center; gap: 8px; padding: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+				.rule-advanced-colors summary ha-icon { --mdc-icon-size: 20px; color: var(--secondary-text-color); flex-shrink: 0; }
+				.rule-advanced-colors summary span { flex: 1; min-width: 0; }
+				.rule-advanced-colors ha-form { display: block; padding: 12px; }
 				.rule-color-options {
 					display: grid;
 					grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3465,6 +3483,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 				</details>
 			</div>`;
 
+		openAdvanced.forEach((index) => { const row = this.querySelector(`[data-rule-index="${index}"] .rule-advanced-colors`); if (row) row.open = true; });
 		this._initializeSelectors();
 		this._initializeCalendarSettings();
 		this._initializeInputs();
@@ -3638,6 +3657,27 @@ class EventSpotlightCardEditor extends HTMLElement {
 				const desiredIcon = current.icon || ((current.action || "include") === "exclude" ? "mdi:rule-remove-outline" : "mdi:calendar");
 				this._updateRuleTitleIcon(row, desiredIcon, this._ruleIconColor(current));
 				this._setRules(rules, false);
+			});
+		});
+
+		this.querySelectorAll("[data-rule-colors]").forEach((form) => {
+			const index = Number(form.dataset.ruleColors);
+			const rule = (this._config.rules || [])[index] || {};
+			form.hass = this._hass;
+			form.schema = ["icon_color", "text_color", "background_color"].map((name) => ({ name, label: this._t(`rules.${name}`), selector: { ui_color: {} } }));
+			form.data = { icon_color: rule.icon_color || "", text_color: rule.text_color || "", background_color: rule.background_color || "" };
+			form.computeLabel = (schema) => schema.label;
+			form.addEventListener("value-changed", (event) => {
+				event.stopPropagation();
+				const rules = [...(this._config.rules || [])];
+				const current = { ...rules[index] };
+				for (const key of ["icon_color", "text_color", "background_color"]) {
+					if (event.detail?.value?.[key]) current[key] = event.detail.value[key];
+					else delete current[key];
+				}
+				rules[index] = current;
+				this._setRules(rules, false);
+				this._updateRuleTitleIcon(form.closest("[data-rule-index]"), current.icon || "mdi:calendar", this._ruleIconColor(current));
 			});
 		});
 
@@ -3887,6 +3927,8 @@ class EventSpotlightCardEditor extends HTMLElement {
 
 			const form = row.querySelector("[data-rule-form]");
 			if (form) form.data = { icon: rule.icon || "", color: rule.color || "" };
+			const colorForm = row.querySelector("[data-rule-colors]");
+			if (colorForm) colorForm.data = { icon_color: rule.icon_color || "", text_color: rule.text_color || "", background_color: rule.background_color || "" };
 
 			row.querySelectorAll("[data-rule-timed-hide]").forEach((button) => {
 				const selectedValue = rule.timed_event_hide === "end" ? "end" : "start";
