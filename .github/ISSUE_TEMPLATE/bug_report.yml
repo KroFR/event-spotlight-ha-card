@@ -1,0 +1,62 @@
+name: "🐛 Bug Report"
+description: Report a problem with Event Spotlight Card
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: What is not working as expected?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Select the Square layout
+        2. Add several events
+        3. Observe the result
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: card-version
+    attributes:
+      label: Event Spotlight Card version
+      placeholder: "2026.12.1"
+    validations:
+      required: true
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: false
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Layout
+      options:
+        - Bubble
+        - Chips
+        - Mushroom
+        - Pro
+        - Square
+        - Ticker
+        - Multiple or not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Screenshots, logs, or configuration (optional)
+      description: Remove personal information and tokens before sharing.
+    validations:
+      required: false
