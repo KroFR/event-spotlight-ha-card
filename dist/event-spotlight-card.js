@@ -421,6 +421,12 @@ class EventSpotlightCard extends HTMLElement {
 		);
 		const languageChanged =
 			!initialHass && previousLanguage !== currentLanguage;
+		const localeChanged = !initialHass && (
+			hass?.locale?.date_format !== this._hass?.locale?.date_format ||
+			hass?.locale?.time_format !== this._hass?.locale?.time_format ||
+			hass?.locale?.time_zone !== this._hass?.locale?.time_zone ||
+			hass?.locale?.language !== this._hass?.locale?.language
+		);
 
 		this._hass = hass;
 
@@ -439,7 +445,7 @@ class EventSpotlightCard extends HTMLElement {
 			return;
 		}
 
-		if (initialHass || themeChanged || languageChanged) {
+		if (initialHass || themeChanged || languageChanged || localeChanged) {
 			this._render();
 		}
 	}
@@ -1140,6 +1146,32 @@ class EventSpotlightCard extends HTMLElement {
 		}
 	}
 
+	_formatDate(date, lang = this._lang()) {
+		const preference = this._hass?.locale?.date_format;
+		const zone = this._displayTimeZone();
+		const formatLanguage = preference === "system" ? undefined : preference === "language" ? (this._hass?.locale?.language || lang) : lang;
+		const parts = new Intl.DateTimeFormat(formatLanguage, { weekday: "short", day: "numeric", month: "short", ...(zone ? { timeZone: zone } : {}) }).formatToParts(date);
+		const part = (type) => parts.find((item) => item.type === type)?.value || "";
+		const order = preference === "DMY" ? ["day", "month", "year"] : preference === "MDY" ? ["month", "day", "year"] : preference === "YMD" ? ["year", "month", "day"] : null;
+		if (!order) return new Intl.DateTimeFormat(formatLanguage, { weekday: "short", day: "numeric", month: "short", year: "numeric", ...(zone ? { timeZone: zone } : {}) }).format(date);
+		const year = new Intl.DateTimeFormat(formatLanguage, { year: "numeric", ...(zone ? { timeZone: zone } : {}) }).format(date);
+		const values = { day: part("day"), month: part("month"), year };
+		return `${part("weekday")}, ${order.map((key) => values[key]).join(" ")}`;
+	}
+
+	_displayTimeZone() {
+		const preference = this._hass?.locale?.time_zone;
+		return preference === "server" ? this._hass?.config?.time_zone : undefined;
+	}
+
+	_formatTime(date, lang = this._lang()) {
+		const preference = this._hass?.locale?.time_format;
+		const formatLanguage = preference === "system" ? undefined : preference === "language" ? (this._hass?.locale?.language || lang) : lang;
+		const hourCycle = preference === "12" ? "h12" : preference === "24" ? "h23" : undefined;
+		const zone = this._displayTimeZone();
+		return new Intl.DateTimeFormat(formatLanguage, { hour: "numeric", minute: "2-digit", ...(hourCycle ? { hourCycle } : {}), ...(zone ? { timeZone: zone } : {}) }).format(date);
+	}
+
 	_relativeDateLabel(event, lang) {
 		const d = event.start_date;
 		const now = new Date();
@@ -1149,7 +1181,7 @@ class EventSpotlightCard extends HTMLElement {
 		if (diff === 0) return this._t(lang, "today");
 		if (diff === 1) return this._t(lang, "tomorrow");
 		if (diff > 1) return this._t(lang, "in_days", diff);
-		return new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "short" }).format(d);
+		return this._formatDate(d, lang);
 	}
 
 	_dateLabel(event, lang) {
@@ -1165,21 +1197,13 @@ class EventSpotlightCard extends HTMLElement {
 					? this._t(lang, "tomorrow")
 					: diff > 1
 						? this._t(lang, "in_days", diff)
-						: new Intl.DateTimeFormat(lang, {
-								weekday: "short",
-								day: "numeric",
-								month: "short",
-							}).format(d);
+						: this._formatDate(d, lang);
 		const showDate = this._config.show_date ?? EventSpotlightCard.FIELD_DEFAULTS.show_date;
 		const showRelativeDate =
 			this._config.show_relative_date ??
 			EventSpotlightCard.FIELD_DEFAULTS.show_relative_date;
 		if (!showRelativeDate)
-			label = new Intl.DateTimeFormat(lang, {
-				weekday: "short",
-				day: "numeric",
-				month: "short",
-			}).format(d);
+			label = this._formatDate(d, lang);
 		if (!showDate) label = "";
 		const showTime =
 			this._config.show_time ?? EventSpotlightCard.FIELD_DEFAULTS.show_time;
@@ -1187,7 +1211,7 @@ class EventSpotlightCard extends HTMLElement {
 			showTime &&
 			!/^\d{4}-\d{2}-\d{2}$/.test(event.start || "")
 		)
-			label += `${label ? " · " : ""}${new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(d)}`;
+			label += `${label ? " · " : ""}${this._formatTime(d, lang)}`;
 		return label;
 	}
 
@@ -1426,14 +1450,10 @@ class EventSpotlightCard extends HTMLElement {
 					if (showDate) dateTime.push(
 						showRelativeDate
 							? this._relativeDateLabel(event, lang)
-							: new Intl.DateTimeFormat(lang, {
-								weekday: "short",
-								day: "numeric",
-								month: "short",
-							}).format(event.start_date),
+							: this._formatDate(event.start_date, lang),
 					);
 					if (showTime && !/^\d{4}-\d{2}-\d{2}$/.test(event.start || "")) {
-						dateTime.push(new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(event.start_date));
+						dateTime.push(this._formatTime(event.start_date, lang));
 					}
 					const middleDetails = {
 						description: showDescription ? event.description : "",
@@ -1478,9 +1498,9 @@ class EventSpotlightCard extends HTMLElement {
 						if (showTime) {
 							bubbleTime = this._t(lang, "all_day");
 							if (!isAllDay) {
-								const startTime = new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(event.start_date);
+								const startTime = this._formatTime(event.start_date, lang);
 								const endDate = event.end ? this._date(event.end) : null;
-								const endTime = endDate && !Number.isNaN(endDate.getTime()) ? new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(endDate) : "";
+								const endTime = endDate && !Number.isNaN(endDate.getTime()) ? this._formatTime(endDate, lang) : "";
 								bubbleTime = endTime ? `${startTime} – ${endTime}` : startTime;
 							}
 						}
@@ -1535,10 +1555,10 @@ class EventSpotlightCard extends HTMLElement {
 							const isAllDay = /^\d{4}-\d{2}-\d{2}$/.test(event.start || "");
 							timeLabel = this._t(lang, "all_day");
 							if (!isAllDay) {
-								const startTime = new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(event.start_date);
+								const startTime = this._formatTime(event.start_date, lang);
 								const endDate = event.end ? this._date(event.end) : null;
 								const endTime = endDate && !Number.isNaN(endDate.getTime())
-									? new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(endDate)
+									? this._formatTime(endDate, lang)
 									: "";
 								timeLabel = endTime ? `${startTime} – ${endTime}` : startTime;
 							}
