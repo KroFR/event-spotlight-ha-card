@@ -1,4 +1,4 @@
-name: "🐛 Bug Report"
+name: Bug report
 description: Report a problem with Event Spotlight Card
 title: "[Bug] "
 labels: [bug]
@@ -6,7 +6,7 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: Describe the bug
+      label: Describe the bug, provide screenshots, logs, or configuration
       description: What is not working as expected?
     validations:
       required: true
@@ -20,12 +20,6 @@ body:
         3. Observe the result
     validations:
       required: true
-  - type: textarea
-    id: expected
-    attributes:
-      label: Expected behavior
-    validations:
-      required: true
   - type: input
     id: card-version
     attributes:
@@ -37,6 +31,7 @@ body:
     id: ha-version
     attributes:
       label: Home Assistant version
+      placeholder: "2026.11.1"
     validations:
       required: false
   - type: dropdown
@@ -53,10 +48,3 @@ body:
         - Multiple or not applicable
     validations:
       required: true
-  - type: textarea
-    id: context
-    attributes:
-      label: Screenshots, logs, or configuration (optional)
-      description: Remove personal information and tokens before sharing.
-    validations:
-      required: false
