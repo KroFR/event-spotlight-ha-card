@@ -11,131 +11,135 @@ const CARD_VERSION = "2026.12.3";
 /* ---------------------------------------------------------------------- */
 /*  Languages                                                             */
 /* ---------------------------------------------------------------------- */
-// Generated from dist/translations/en.json. Do not edit manually.
-const TRANSLATIONS = { en: {
-  "meta": {
-    "name": "English"
-  },
-  "card": {
-    "title": "Upcoming Events",
-    "loading": "Loading events…",
-    "empty": "No events to display",
-    "empty_day": "No event",
-    "today": "Today",
-    "tomorrow": "Tomorrow",
-    "in_days": "In {n} days",
-    "all_day": "All day",
-    "years": "{n} yo",
-    "error": "Unable to load events",
-    "error_timeout": "Calendar request timed out. Please try again.",
-    "error_unauthorized": "Unable to access the selected calendar with this user account.",
-    "error_connection": "Connection to Home Assistant was interrupted."
-  },
-  "editor": {
-    "sections": {
-      "calendars": "Calendars",
-      "general": "General",
-      "appearance": "Appearance",
-      "rules": "Display rules"
-    },
-    "calendars": {
-      "add": "Add a calendar",
-      "empty": "No calendar selected",
-      "remove": "Remove this calendar"
-    },
-    "general": {
-      "card_title": "Card title",
-      "card_title_placeholder": "Upcoming Events",
-      "search_range": "Search range (days)",
-      "update_interval": "Refresh every (minutes)",
-      "all_day_hide_time": "Hide all-day events after",
-      "language": "Language"
-    },
-    "appearance": {
-      "layout": "Display style",
-      "arrangement": "Event arrangement",
-      "show_header": "Show title",
-      "show_header_icon": "Show title icon",
-      "show_card_background": "Show card background",
-      "show_date": "Show date",
-      "show_relative_date": "Show relative date",
-      "show_year": "Show year",
-      "show_time": "Show time",
-      "show_description": "Show description",
-      "show_location": "Show location",
-      "show_calendar": "Show calendar name",
-      "show_empty_days": "Show days without events",
-      "show_empty_state": "Show no-events message",
-      "mushroom_shape": "Use Mushroom style",
-      "invert_light_colors": "Invert colors in light theme"
-    },
-    "rules": {
-      "add": "Add a rule",
-      "empty": "No rules defined",
-      "remove": "Remove this rule",
-      "fallback_name": "Rule {n}",
-      "group_rule": "Conditions",
-      "group_appearance": "Appearance",
-      "group_behavior": "Display",
-      "group_highlight": "Animation",
-      "rule_name": "Rule name",
-      "rule_name_placeholder": "Optional name",
-      "action": "Action",
-      "field": "Search in",
-      "match": "Condition",
-      "value": "Search text",
-      "value_placeholder": "Enter the text to search for",
-      "label": "Display name",
-      "label_placeholder": "Replace the event name",
-      "icon": "Icon",
-      "color": "Color",
-      "icon_background": "Show color behind the icon",
-      "card_background": "Show color in the background",
-      "next_match_only": "Only show the next matching event",
-      "timed_event_hide": "Hide event",
-      "blink": "Blink",
-      "pulse": "Pulse",
-      "glow": "Glow",
-      "bounce": "Bounce",
-      "start_before": "Before the event starts",
-      "minutes": "Minutes",
-      "hours": "Hours",
-      "all_day_blink": "For all-day events, the hide time is used as the event time.",
-      "all_day_pulse": "For all-day events, the hide time is used as the event time.",
-      "all_day_glow": "For all-day events, the hide time is used as the event time.",
-      "all_day_bounce": "For all-day events, the hide time is used as the event time."
-    },
-    "options": {
-      "auto": "Automatic",
-      "include": "Show",
-      "exclude": "Hide",
-      "summary": "Title",
-      "empty_day": "Empty day",
-      "description": "Description",
-      "location": "Location",
-      "calendar": "Calendar",
-      "contains": "Contains",
-      "equals": "Matches exactly",
-      "starts_with": "Starts with",
-      "ends_with": "Ends with",
-      "regex": "Regular expression",
-      "left": "Left",
-      "center": "Centered",
-      "right": "Right",
-      "justified": "Justified",
-      "stretched": "Stretched",
-      "list": "List",
-      "two_columns": "2 columns",
-      "three_columns": "3 columns",
-      "timed_event_hide_start": "At event start",
-      "timed_event_hide_end": "At event end"
-    }
-  }
-} };
+const TRANSLATIONS = {
+	en: {
+		meta: {
+			name: "English",
+		},
+		card: {
+			title: "Upcoming Events",
+			loading: "Loading events…",
+			empty: "No events to display",
+			empty_day: "No event",
+			today: "Today",
+			tomorrow: "Tomorrow",
+			in_days: "In {n} days",
+			all_day: "All day",
+			years: "{n} yo",
+			error: "Unable to load events",
+			error_timeout: "Calendar request timed out. Please try again.",
+			error_unauthorized: "Unable to access the selected calendar with this user account.",
+			error_connection: "Connection to Home Assistant was interrupted.",
+		},
+		editor: {
+			sections: {
+				calendars: "Calendars",
+				general: "General",
+				appearance: "Appearance",
+				rules: "Display rules",
+			},
+			calendars: {
+				add: "Add a calendar",
+				empty: "No calendar selected",
+				remove: "Remove this calendar",
+			},
+			general: {
+				card_title: "Card title",
+				card_title_placeholder: "Upcoming Events",
+				search_range: "Search range (days)",
+				update_interval: "Refresh every (minutes)",
+				all_day_hide_time: "Hide all-day events after",
+				language: "Language",
+			},
+			appearance: {
+				layout: "Display style",
+				arrangement: "Event arrangement",
+				show_header: "Show title",
+				show_header_icon: "Show title icon",
+				show_card_background: "Show card background",
+				show_date: "Show date",
+				show_relative_date: "Show relative date",
+				show_year: "Show year",
+				show_time: "Show time",
+				show_description: "Show description",
+				show_location: "Show location",
+				show_calendar: "Show calendar name",
+				show_empty_days: "Show days without events",
+				show_empty_state: "Show no-events message",
+				mushroom_shape: "Use Mushroom style",
+				invert_light_colors: "Invert colors in light theme",
+			},
+			rules: {
+				add: "Add a rule",
+				empty: "No rules defined",
+				remove: "Remove this rule",
+				duplicate: "Duplicate rule",
+				copy_suffix: " (Copy)",
+				fallback_name: "Rule {n}",
+				group_rule: "Conditions",
+				group_appearance: "Appearance",
+				group_behavior: "Display",
+				group_highlight: "Animation",
+				rule_name: "Rule name",
+				rule_name_placeholder: "Optional name",
+				action: "Action",
+				field: "Search in",
+				match: "Condition",
+				value: "Search text",
+				value_placeholder: "Enter the text to search for",
+				label: "Display name",
+				label_placeholder: "Replace the event name",
+				icon: "Icon",
+				color: "Color",
+				icon_background: "Show color behind the icon",
+				card_background: "Show color in the background",
+				next_match_only: "Only show the next matching event",
+				timed_event_hide: "Hide event",
+				blink: "Blink",
+				pulse: "Pulse",
+				glow: "Glow",
+				bounce: "Bounce",
+				start_before: "Before the event starts",
+				minutes: "Minutes",
+				hours: "Hours",
+				all_day_blink: "For all-day events, the hide time is used as the event time.",
+				all_day_pulse: "For all-day events, the hide time is used as the event time.",
+				all_day_glow: "For all-day events, the hide time is used as the event time.",
+				all_day_bounce: "For all-day events, the hide time is used as the event time.",
+			},
+			options: {
+				auto: "Automatic",
+				include: "Show",
+				exclude: "Hide",
+				summary: "Title",
+				empty_day: "Empty day",
+				description: "Description",
+				location: "Location",
+				calendar: "Calendar",
+				contains: "Contains",
+				equals: "Matches exactly",
+				starts_with: "Starts with",
+				ends_with: "Ends with",
+				regex: "Regular expression",
+				left: "Left",
+				center: "Centered",
+				right: "Right",
+				justified: "Justified",
+				stretched: "Stretched",
+				list: "List",
+				two_columns: "2 columns",
+				three_columns: "3 columns",
+				timed_event_hide_start: "At event start",
+				timed_event_hide_end: "At event end",
+			},
+		},
+	},
+};
 
 /* ---------------------------------------------------------------------- */
 /* Shared utilities                                                       */
 /* ---------------------------------------------------------------------- */
+
 // English is always available; other dictionaries are loaded on demand.
 let supportedLanguages = { en: TRANSLATIONS.en.meta.name };
 let manifestRequest = null;
@@ -2851,7 +2855,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 				<summary class="rule-card-summary">
 					<ha-icon class="rule-drag-handle${action === "exclude" ? " exclude-lock" : ""}" icon="${action === "exclude" ? "mdi:lock-outline" : "mdi:drag"}" draggable="true"></ha-icon>
 					<span class="rule-card-identity">${icon ? `<ha-icon class="rule-card-icon" icon="${icon}" style="color:${iconColor}"></ha-icon>` : ""}<span class="rule-card-title">${title}</span></span>
-					<span class="rule-card-actions"><span class="rule-type rule-type-${action}">${actionLabel}</span><button class="rule-remove" data-rule-remove="${index}" type="button" title="${this._t("rules.remove")}"><ha-icon icon="mdi:delete-outline"></ha-icon></button><span class="rule-toggle-icons" aria-hidden="true"><ha-icon class="rule-toggle-down" icon="mdi:chevron-down"></ha-icon><ha-icon class="rule-toggle-up" icon="mdi:chevron-up"></ha-icon></span></span>
+					<span class="rule-card-actions"><span class="rule-type rule-type-${action}">${actionLabel}</span><button class="rule-duplicate" data-rule-duplicate="${index}" type="button" title="${this._t("rules.duplicate")}" aria-label="${this._t("rules.duplicate")}"><ha-icon icon="mdi:content-copy"></ha-icon></button><button class="rule-remove" data-rule-remove="${index}" type="button" title="${this._t("rules.remove")}"><ha-icon icon="mdi:delete-outline"></ha-icon></button><span class="rule-toggle-icons" aria-hidden="true"><ha-icon class="rule-toggle-down" icon="mdi:chevron-down"></ha-icon><ha-icon class="rule-toggle-up" icon="mdi:chevron-up"></ha-icon></span></span>
 				</summary>
 				<div class="rule-card-content">
 					<section class="rule-editor-group">
@@ -3215,6 +3219,22 @@ class EventSpotlightCardEditor extends HTMLElement {
 				.rule-type { padding:3px 7px; border-radius:999px; font-size:11px; font-weight:600; }
 				.rule-type-include { color:var(--success-color,#43a047); background:color-mix(in srgb,var(--success-color,#43a047) 14%,transparent); }
 				.rule-type-exclude { color:var(--error-color,#f44336); background:color-mix(in srgb,var(--error-color,#f44336) 14%,transparent); }
+				.rule-duplicate {
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					cursor: pointer;
+					width: 32px;
+					min-height: 32px;
+					padding: 0;
+					border: 0;
+					border-radius: 0;
+					color: var(--secondary-text-color);
+					background: transparent;
+				}
+				.rule-duplicate ha-icon {
+					--mdc-icon-size: 20px;
+				}
 				.rule-remove {
 					width: 32px;
 					min-height: 32px;
@@ -3736,6 +3756,21 @@ class EventSpotlightCardEditor extends HTMLElement {
 				this._setRules(rules, true);
 			});
 		}
+
+		this.querySelectorAll("[data-rule-duplicate]").forEach((button) => {
+			button.addEventListener("click", (event) => {
+				event.preventDefault();
+				event.stopPropagation();
+				const index = Number(button.dataset.ruleDuplicate);
+				const rules = [...(this._config.rules || [])];
+				if (!Number.isInteger(index) || index < 0 || index >= rules.length) return;
+				const copy = structuredClone(rules[index]);
+				if (String(copy.rule_name || "").trim()) copy.rule_name += this._t("rules.copy_suffix");
+				rules.splice(index + 1, 0, copy);
+				this._pendingOpenRuleIndex = index + 1;
+				this._setRules(rules, true);
+			});
+		});
 
 		this.querySelectorAll("[data-rule-remove]").forEach((button) => {
 			button.addEventListener("click", (event) => {
