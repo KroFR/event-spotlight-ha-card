@@ -1279,7 +1279,7 @@ class EventSpotlightCard extends HTMLElement {
 				row.style.setProperty(
 					"--bubble-row-background",
 					event.show_background_color
-						? `color-mix(in srgb, ${event.background_color} ${event.background_intensity}%, var(--ha-card-background, var(--card-background-color)))`
+						? `color-mix(in srgb, ${event.background_color} ${event.background_intensity}%, transparent)`
 						: "transparent",
 				);
 			});
@@ -1301,10 +1301,6 @@ class EventSpotlightCard extends HTMLElement {
 				event.show_background_color ? `${event.background_intensity}%` : "0%",
 			);
 			if (layout !== "pro") {
-				card.style.setProperty(
-					"--event-background-base",
-					"var(--ha-card-background, var(--card-background-color))",
-				);
 				card.style.setProperty(
 					"--event-border-color",
 					event.show_background_color ? event.background_color : "var(--divider-color)",
@@ -1495,7 +1491,7 @@ class EventSpotlightCard extends HTMLElement {
 						const relativeDate = showDate && showRelativeDate ? this._relativeDateLabel(event, lang) : "";
 						const dotColor = event.show_icon_background_color ? event.icon_color : "var(--primary-color)";
 						const rowBackground = event.show_background_color
-							? `color-mix(in srgb, ${event.background_color} ${event.background_intensity}%, var(--ha-card-background, var(--card-background-color)))`
+							? `color-mix(in srgb, ${event.background_color} ${event.background_intensity}%, transparent)`
 							: "transparent";
 						const extraBlocks = {
 							description: (this._config.show_description ?? EventSpotlightCard.FIELD_DEFAULTS.show_description) && event.description
@@ -1723,19 +1719,13 @@ class EventSpotlightCard extends HTMLElement {
 				height: 44px;
 				flex-shrink: 0;
 				border: 1px solid var(--divider-color);
-				border-radius: 14px;
-				background: #f4f6f8;
-				box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-			}
-			.card-content.dark-mode .h-icon {
-				background: var(--secondary-background-color);
-				box-shadow:
-					0 2px 8px rgba(0, 0, 0, 0.5),
-					0 0 0 1px rgba(255, 255, 255, 0.06);
+				border-radius: var(--ha-card-border-radius, 14px);
+				background: var(--secondary-background-color, transparent);
+				box-shadow: var(--ha-card-box-shadow, none);
 			}
 			.h-icon ha-icon {
 				--mdc-icon-size: 24px;
-				color: #0288d1;
+				color: var(--primary-color);
 			}
 			.title {
 				font-size: 1.2em;
@@ -1863,7 +1853,7 @@ class EventSpotlightCard extends HTMLElement {
 				background: color-mix(
 					in srgb,
 					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
-					var(--event-background-base, var(--ha-card-background, var(--card-background-color)))
+					transparent
 				);
 			}
 			.chips .event-icon {
@@ -1935,7 +1925,7 @@ class EventSpotlightCard extends HTMLElement {
 				background: color-mix(
 					in srgb,
 					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
-					var(--event-background-base, var(--ha-card-background, var(--card-background-color)))
+					transparent
 				);
 				box-shadow: var(--ha-card-box-shadow, none);
 			}
@@ -2037,7 +2027,7 @@ class EventSpotlightCard extends HTMLElement {
 				background: color-mix(
 					in srgb,
 					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
-					var(--ha-card-background, var(--card-background-color))
+					transparent
 				);
 			}
 			.pro-event.no-card-background-color {
@@ -2128,13 +2118,14 @@ class EventSpotlightCard extends HTMLElement {
 				min-height: 0;
 				padding: 8px 6px;
 				border: 1px solid var(--divider-color);
-				border-radius: 12px;
+				border-radius: var(--ha-card-border-radius, 12px);
 				text-align: center;
 				background: color-mix(
 					in srgb,
 					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
-					var(--event-background-base, var(--ha-card-background, var(--card-background-color)))
+					transparent
 				);
+				box-shadow: var(--ha-card-box-shadow, none);
 			}
 			.square .event-icon {
 				display: flex;
@@ -2188,7 +2179,8 @@ class EventSpotlightCard extends HTMLElement {
 				padding: 5px 12px 5px 6px;
 				border: 1px solid var(--divider-color);
 				border-radius: 999px;
-				background: var(--secondary-background-color);
+				background: var(--secondary-background-color, transparent);
+				box-shadow: var(--ha-card-box-shadow, none);
 			}
 			.ticker-card:not(:has(> .ticker-date)) {
 				grid-template-columns: minmax(0, 1fr);
@@ -2210,7 +2202,7 @@ class EventSpotlightCard extends HTMLElement {
 				height: 52px;
 				border-radius: 50%;
 				background: var(--ha-card-background, var(--card-background-color));
-				box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+				box-shadow: var(--ha-card-box-shadow, none);
 				line-height: 1;
 			}
 			.ticker-day {
@@ -2462,12 +2454,12 @@ class EventSpotlightCard extends HTMLElement {
 			}
 			.event-pulse > * { position: relative; }
 			:is(.chips, .mushroom, .square) .event.event-pulse {
-				--pulse-surface: color-mix(in srgb, var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%), var(--event-background-base, var(--ha-card-background, var(--card-background-color))));
+				--pulse-surface: color-mix(in srgb, var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%), transparent);
 				background: transparent;
 				border-color: transparent;
 			}
 			.pro-event.event-pulse {
-				--pulse-surface: color-mix(in srgb, var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%), var(--ha-card-background, var(--card-background-color)));
+				--pulse-surface: color-mix(in srgb, var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%), transparent);
 				background: transparent;
 			}
 			.bubble-event-line.event-pulse { --pulse-surface: var(--bubble-row-background, transparent); background: transparent; }
