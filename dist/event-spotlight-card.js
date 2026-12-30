@@ -1853,7 +1853,7 @@ class EventSpotlightCard extends HTMLElement {
 				background: color-mix(
 					in srgb,
 					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
-					transparent
+					var(--ha-card-background, var(--card-background-color, transparent))
 				);
 			}
 			.chips .event-icon {
@@ -1925,7 +1925,7 @@ class EventSpotlightCard extends HTMLElement {
 				background: color-mix(
 					in srgb,
 					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
-					transparent
+					var(--ha-card-background, var(--card-background-color, transparent))
 				);
 				box-shadow: var(--ha-card-box-shadow, none);
 			}
@@ -2123,7 +2123,7 @@ class EventSpotlightCard extends HTMLElement {
 				background: color-mix(
 					in srgb,
 					var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%),
-					transparent
+					var(--ha-card-background, var(--card-background-color, transparent))
 				);
 				box-shadow: var(--ha-card-box-shadow, none);
 			}
@@ -2454,7 +2454,7 @@ class EventSpotlightCard extends HTMLElement {
 			}
 			.event-pulse > * { position: relative; }
 			:is(.chips, .mushroom, .square) .event.event-pulse {
-				--pulse-surface: color-mix(in srgb, var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%), transparent);
+				--pulse-surface: color-mix(in srgb, var(--event-background-color, var(--event-color)) var(--event-background-mix, 9%), var(--ha-card-background, var(--card-background-color, transparent)));
 				background: transparent;
 				border-color: transparent;
 			}
