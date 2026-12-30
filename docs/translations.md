@@ -1,6 +1,6 @@
 # 🌍 Translations
 
-[← Back to README](../README.md)
+[← Back to README](../README.md) · [Installation](./installation.md) · [Configuration](./configuration.md) · [Layouts](./layouts.md) · [Display rules](./rules.md) · [Examples](./examples.md) · [Translations](./translations.md)
 
 Help translate **Event Spotlight Card** into your language. You do not need to know JavaScript. Each language has its own JSON file, and GitHub Actions keeps the generated files synchronized after a pull request is merged.
 
