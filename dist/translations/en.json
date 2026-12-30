@@ -81,6 +81,8 @@
 			"icon_color": "Icon color",
 			"text_color": "Text color",
 			"background_color": "Background color",
+			"background_intensity": "Background intensity",
+			"reset_intensity": "Reset to 9%",
 			"icon_background": "Show color behind the icon",
 			"card_background": "Show color in the background",
 			"next_match_only": "Only show the next matching event",
