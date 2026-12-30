@@ -11,134 +11,133 @@ const CARD_VERSION = "2026.12.4";
 /* ---------------------------------------------------------------------- */
 /*  Languages                                                             */
 /* ---------------------------------------------------------------------- */
-// Generated from dist/translations/en.json. Do not edit manually.
 const TRANSLATIONS = {
 	en: {
-		"meta": {
-			"name": "English"
+		meta: {
+			name: "English",
 		},
-		"card": {
-			"title": "Upcoming Events",
-			"loading": "Loading events…",
-			"empty": "No events to display",
-			"empty_day": "No event",
-			"today": "Today",
-			"tomorrow": "Tomorrow",
-			"in_days": "In {n} days",
-			"all_day": "All day",
-			"years": "{n} yo",
-			"error": "Unable to load events",
-			"error_timeout": "Calendar request timed out. Please try again.",
-			"error_unauthorized": "Unable to access the selected calendar with this user account.",
-			"error_connection": "Connection to Home Assistant was interrupted."
+		card: {
+			title: "Upcoming Events",
+			loading: "Loading events…",
+			empty: "No events to display",
+			empty_day: "No event",
+			today: "Today",
+			tomorrow: "Tomorrow",
+			in_days: "In {n} days",
+			all_day: "All day",
+			years: "{n} yo",
+			error: "Unable to load events",
+			error_timeout: "Calendar request timed out. Please try again.",
+			error_unauthorized: "Unable to access the selected calendar with this user account.",
+			error_connection: "Connection to Home Assistant was interrupted.",
 		},
-		"editor": {
-			"sections": {
-				"calendars": "Calendars",
-				"general": "General",
-				"appearance": "Appearance",
-				"rules": "Display rules"
+		editor: {
+			sections: {
+				calendars: "Calendars",
+				general: "General",
+				appearance: "Appearance",
+				rules: "Display rules",
 			},
-			"calendars": {
-				"add": "Add a calendar",
-				"empty": "No calendar selected",
-				"remove": "Remove this calendar"
+			calendars: {
+				add: "Add a calendar",
+				empty: "No calendar selected",
+				remove: "Remove this calendar",
 			},
-			"general": {
-				"card_title": "Card title",
-				"card_title_placeholder": "Upcoming Events",
-				"search_range": "Search range (days)",
-				"update_interval": "Refresh every (minutes)",
-				"all_day_hide_time": "Hide all-day events after",
-				"language": "Language"
+			general: {
+				card_title: "Card title",
+				card_title_placeholder: "Upcoming Events",
+				search_range: "Search range (days)",
+				update_interval: "Refresh every (minutes)",
+				all_day_hide_time: "Hide all-day events after",
+				language: "Language",
 			},
-			"appearance": {
-				"layout": "Display style",
-				"arrangement": "Event arrangement",
-				"show_header": "Show title",
-				"show_header_icon": "Show title icon",
-				"show_card_background": "Show card background",
-				"show_date": "Show date",
-				"show_relative_date": "Show relative date",
-				"show_year": "Show year",
-				"show_time": "Show time",
-				"show_description": "Show description",
-				"show_location": "Show location",
-				"show_calendar": "Show calendar name",
-				"show_empty_days": "Show days without events",
-				"show_empty_state": "Show no-events message",
-				"mushroom_shape": "Use Mushroom style",
-				"invert_light_colors": "Invert colors in light theme"
+			appearance: {
+				layout: "Display style",
+				arrangement: "Event arrangement",
+				show_header: "Show title",
+				show_header_icon: "Show title icon",
+				show_card_background: "Show card background",
+				show_date: "Show date",
+				show_relative_date: "Show relative date",
+				show_year: "Show year",
+				show_time: "Show time",
+				show_description: "Show description",
+				show_location: "Show location",
+				show_calendar: "Show calendar name",
+				show_empty_days: "Show days without events",
+				show_empty_state: "Show no-events message",
+				mushroom_shape: "Use Mushroom style",
+				invert_light_colors: "Invert colors in light theme",
 			},
-			"rules": {
-				"add": "Add a rule",
-				"empty": "No rules defined",
-				"remove": "Remove this rule",
-				"duplicate": "Duplicate rule",
-				"copy_suffix": " (Copy)",
-				"fallback_name": "Rule {n}",
-				"group_rule": "Conditions",
-				"group_appearance": "Appearance",
-				"group_behavior": "Display",
-				"group_highlight": "Animation",
-				"rule_name": "Rule name",
-				"rule_name_placeholder": "Optional name",
-				"action": "Action",
-				"field": "Search in",
-				"match": "Condition",
-				"value": "Search text",
-				"value_placeholder": "Enter the text to search for",
-				"label": "Display name",
-				"label_placeholder": "Replace the event name",
-				"icon": "Icon",
-				"color": "Color",
-				"advanced_colors": "Advanced colors",
-				"icon_color": "Icon color",
-				"text_color": "Text color",
-				"background_color": "Background color",
-				"icon_background": "Show color behind the icon",
-				"card_background": "Show color in the background",
-				"next_match_only": "Only show the next matching event",
-				"timed_event_hide": "Hide event",
-				"blink": "Blink",
-				"pulse": "Pulse",
-				"glow": "Glow",
-				"bounce": "Bounce",
-				"start_before": "Before the event starts",
-				"minutes": "Minutes",
-				"hours": "Hours",
-				"all_day_blink": "For all-day events, the hide time is used as the event time.",
-				"all_day_pulse": "For all-day events, the hide time is used as the event time.",
-				"all_day_glow": "For all-day events, the hide time is used as the event time.",
-				"all_day_bounce": "For all-day events, the hide time is used as the event time."
+			rules: {
+				add: "Add a rule",
+				empty: "No rules defined",
+				remove: "Remove this rule",
+				duplicate: "Duplicate rule",
+				copy_suffix: " (Copy)",
+				fallback_name: "Rule {n}",
+				group_rule: "Conditions",
+				group_appearance: "Appearance",
+				group_behavior: "Display",
+				group_highlight: "Animation",
+				rule_name: "Rule name",
+				rule_name_placeholder: "Optional name",
+				action: "Action",
+				field: "Search in",
+				match: "Condition",
+				value: "Search text",
+				value_placeholder: "Enter the text to search for",
+				label: "Display name",
+				label_placeholder: "Replace the event name",
+				icon: "Icon",
+				color: "Color",
+				advanced_colors: "Advanced colors",
+				icon_color: "Icon color",
+				text_color: "Text color",
+				background_color: "Background color",
+				icon_background: "Show color behind the icon",
+				card_background: "Show color in the background",
+				next_match_only: "Only show the next matching event",
+				timed_event_hide: "Hide event",
+				blink: "Blink",
+				pulse: "Pulse",
+				glow: "Glow",
+				bounce: "Bounce",
+				start_before: "Before the event starts",
+				minutes: "Minutes",
+				hours: "Hours",
+				all_day_blink: "For all-day events, the hide time is used as the event time.",
+				all_day_pulse: "For all-day events, the hide time is used as the event time.",
+				all_day_glow: "For all-day events, the hide time is used as the event time.",
+				all_day_bounce: "For all-day events, the hide time is used as the event time.",
 			},
-			"options": {
-				"auto": "Automatic",
-				"include": "Show",
-				"exclude": "Hide",
-				"summary": "Title",
-				"empty_day": "Empty day",
-				"description": "Description",
-				"location": "Location",
-				"calendar": "Calendar",
-				"contains": "Contains",
-				"equals": "Matches exactly",
-				"starts_with": "Starts with",
-				"ends_with": "Ends with",
-				"regex": "Regular expression",
-				"left": "Left",
-				"center": "Centered",
-				"right": "Right",
-				"justified": "Justified",
-				"stretched": "Stretched",
-				"list": "List",
-				"two_columns": "2 columns",
-				"three_columns": "3 columns",
-				"timed_event_hide_start": "At event start",
-				"timed_event_hide_end": "At event end"
-			}
-		}
-	}
+			options: {
+				auto: "Automatic",
+				include: "Show",
+				exclude: "Hide",
+				summary: "Title",
+				empty_day: "Empty day",
+				description: "Description",
+				location: "Location",
+				calendar: "Calendar",
+				contains: "Contains",
+				equals: "Matches exactly",
+				starts_with: "Starts with",
+				ends_with: "Ends with",
+				regex: "Regular expression",
+				left: "Left",
+				center: "Centered",
+				right: "Right",
+				justified: "Justified",
+				stretched: "Stretched",
+				list: "List",
+				two_columns: "2 columns",
+				three_columns: "3 columns",
+				timed_event_hide_start: "At event start",
+				timed_event_hide_end: "At event end",
+			},
+		},
+	},
 };
 
 /* ---------------------------------------------------------------------- */
@@ -707,6 +706,7 @@ class EventSpotlightCard extends HTMLElement {
 			color: this._resolveUiColor(rule?.color),
 			icon_color: this._resolveUiColor(rule?.icon_color || rule?.color),
 			background_color: this._resolveUiColor(rule?.background_color || rule?.color),
+			background_intensity: this._clampedNumber(rule?.background_intensity ?? 9, 9, 0, 100),
 			text_color: rule?.text_color ? this._resolveUiColor(rule.text_color) : "var(--primary-text-color)",
 			show_icon_background_color:
 				rule?.show_icon_background_color !== false,
@@ -1260,7 +1260,7 @@ class EventSpotlightCard extends HTMLElement {
 				row.style.setProperty(
 					"--ticker-event-background",
 					event.show_background_color
-						? `color-mix(in srgb, ${event.background_color} 9%, transparent)`
+						? `color-mix(in srgb, ${event.background_color} ${event.background_intensity}%, transparent)`
 						: "transparent",
 				);
 			});
@@ -1279,7 +1279,7 @@ class EventSpotlightCard extends HTMLElement {
 				row.style.setProperty(
 					"--bubble-row-background",
 					event.show_background_color
-						? `color-mix(in srgb, ${event.background_color} 9%, var(--ha-card-background, var(--card-background-color)))`
+						? `color-mix(in srgb, ${event.background_color} ${event.background_intensity}%, var(--ha-card-background, var(--card-background-color)))`
 						: "transparent",
 				);
 			});
@@ -1298,7 +1298,7 @@ class EventSpotlightCard extends HTMLElement {
 			card.style.setProperty("--event-title-color", event.text_color);
 			card.style.setProperty(
 				"--event-background-mix",
-				event.show_background_color ? "9%" : "0%",
+				event.show_background_color ? `${event.background_intensity}%` : "0%",
 			);
 			if (layout !== "pro") {
 				card.style.setProperty(
@@ -1495,7 +1495,7 @@ class EventSpotlightCard extends HTMLElement {
 						const relativeDate = showDate && showRelativeDate ? this._relativeDateLabel(event, lang) : "";
 						const dotColor = event.show_icon_background_color ? event.icon_color : "var(--primary-color)";
 						const rowBackground = event.show_background_color
-							? `color-mix(in srgb, ${event.background_color} 9%, var(--ha-card-background, var(--card-background-color)))`
+							? `color-mix(in srgb, ${event.background_color} ${event.background_intensity}%, var(--ha-card-background, var(--card-background-color)))`
 							: "transparent";
 						const extraBlocks = {
 							description: (this._config.show_description ?? EventSpotlightCard.FIELD_DEFAULTS.show_description) && event.description
@@ -1566,7 +1566,7 @@ class EventSpotlightCard extends HTMLElement {
 							event.show_icon_background_color ? "" : "no-icon-background-color",
 							event.show_background_color ? "" : "no-card-background-color",
 						].filter(Boolean).join(" ");
-						const backgroundMix = event.show_background_color ? "9%" : "0%";
+						const backgroundMix = event.show_background_color ? `${event.background_intensity}%` : "0%";
 
 						return `<div class="${eventClasses}">
 							<div class="event-title pro-title" style="--event-title-color:${this._escape(event.text_color)};--event-icon-color:${this._escape(event.icon_color)}"><span class="pro-icon"><ha-icon icon="${this._escape(event.icon)}"></ha-icon></span>${this._escape(event.label)}</div>
@@ -1610,7 +1610,7 @@ class EventSpotlightCard extends HTMLElement {
 						event.show_icon_background_color ? "" : "no-icon-background-color",
 						event.show_background_color ? "" : "no-card-background-color",
 					].filter(Boolean).join(" ");
-					const backgroundMix = event.show_background_color ? "9%" : "0%";
+					const backgroundMix = event.show_background_color ? `${event.background_intensity}%` : "0%";
 					const backgroundBase =
 						"var(--ha-card-background, var(--card-background-color))";
 					const borderColor = event.show_background_color
@@ -2899,7 +2899,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 							<div class="rule-editor-group-title">${this._t("rules.group_appearance")}</div>
 							<label>${this._t("rules.label")}<input data-rule-key="label" type="text" value="${label}" placeholder="${this._t("rules.label_placeholder")}"></label>
 							<ha-form class="rule-appearance-form" data-rule-form="${index}"></ha-form>
-							<details class="rule-advanced-colors"><summary><ha-icon icon="mdi:palette-outline"></ha-icon><span>${this._t("rules.advanced_colors")}</span></summary><ha-form data-rule-colors="${index}"></ha-form></details>
+							<details class="rule-advanced-colors"><summary><ha-icon icon="mdi:palette-outline"></ha-icon><span>${this._t("rules.advanced_colors")}</span></summary><ha-form data-rule-colors="${index}"></ha-form><div class="rule-intensity"><label for="rule-intensity-${index}">${this._t("rules.background_intensity")}</label><div class="rule-intensity-controls"><input id="rule-intensity-${index}" type="range" min="0" max="100" step="1" data-rule-intensity="${index}" value="${Math.min(100, Math.max(0, Number(rule.background_intensity ?? 9) || 0))}"><output data-rule-intensity-value="${index}">${Math.min(100, Math.max(0, Number(rule.background_intensity ?? 9) || 0))}%</output><button type="button" data-rule-intensity-reset="${index}" title="${this._t("rules.reset_intensity")}" aria-label="${this._t("rules.reset_intensity")}"><ha-icon icon="mdi:restore"></ha-icon></button></div></div></details>
 							<div class="rule-color-options"><label class="compact-option"><span>${this._t("rules.icon_background")}</span><ha-switch data-rule-option="show_icon_background_color" ${rule.show_icon_background_color !== false ? "checked" : ""}></ha-switch></label><label class="compact-option"><span>${this._t("rules.card_background")}</span><ha-switch data-rule-option="show_background_color" ${rule.show_background_color !== false ? "checked" : ""}></ha-switch></label></div>
 						</section>
 						<section class="rule-editor-group${field === "empty_day" ? " hidden" : ""}">
@@ -3307,6 +3307,13 @@ class EventSpotlightCardEditor extends HTMLElement {
 				.rule-advanced-colors summary ha-icon { --mdc-icon-size: 20px; color: var(--secondary-text-color); flex-shrink: 0; }
 				.rule-advanced-colors summary span { flex: 1; min-width: 0; }
 				.rule-advanced-colors ha-form { display: block; padding: 12px; }
+				.rule-intensity { display: grid; gap: 8px; padding: 0 12px 12px; }
+				.rule-intensity label { font-size: 13px; color: var(--primary-text-color); }
+				.rule-intensity-controls { display: flex; align-items: center; gap: 10px; }
+				.rule-intensity-controls input { flex: 1; min-width: 0; min-height: auto; padding: 0; accent-color: var(--primary-color); }
+				.rule-intensity-controls output { min-width: 42px; text-align: right; color: var(--primary-text-color); }
+				.rule-intensity-controls button { border: 0; padding: 4px; background: transparent; color: var(--secondary-text-color); cursor: pointer; }
+				.rule-intensity-controls button ha-icon { --mdc-icon-size: 20px; }
 				.rule-color-options {
 					display: grid;
 					grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3696,6 +3703,35 @@ class EventSpotlightCardEditor extends HTMLElement {
 			});
 		});
 
+		this.querySelectorAll("[data-rule-intensity]").forEach((slider) => {
+			const index = Number(slider.dataset.ruleIntensity);
+			const reset = this.querySelector(`[data-rule-intensity-reset="${index}"]`);
+			const output = this.querySelector(`[data-rule-intensity-value="${index}"]`);
+			const update = (value) => {
+				const intensity = Number(value);
+				if (!Number.isFinite(intensity)) return;
+				const safe = Math.min(100, Math.max(0, Math.round(intensity)));
+				slider.value = String(safe);
+				if (output) output.textContent = `${safe}%`;
+				const rules = [...(this._config.rules || [])];
+				const current = { ...(rules[index] || {}) };
+				if (safe === 9) delete current.background_intensity;
+				else current.background_intensity = safe;
+				rules[index] = current;
+				this._setRules(rules, false);
+			};
+			slider.addEventListener("input", () => update(slider.value));
+			reset?.addEventListener("click", () => {
+				const rules = [...(this._config.rules || [])];
+				const current = { ...(rules[index] || {}) };
+				delete current.background_intensity;
+				rules[index] = current;
+				slider.value = "9";
+				if (output) output.textContent = "9%";
+				this._setRules(rules, false);
+			});
+		});
+
 		this.querySelectorAll("[data-rule-option]").forEach((toggle) => {
 			toggle.addEventListener("change", () => {
 				const row = toggle.closest("[data-rule-index]");
@@ -3942,6 +3978,13 @@ class EventSpotlightCardEditor extends HTMLElement {
 
 			const form = row.querySelector("[data-rule-form]");
 			if (form) form.data = { icon: rule.icon || "", color: rule.color || "" };
+			const intensitySlider = row.querySelector("[data-rule-intensity]");
+			if (intensitySlider) {
+				const intensity = Math.min(100, Math.max(0, Number(rule.background_intensity ?? 9)));
+				intensitySlider.value = String(Number.isFinite(intensity) ? intensity : 9);
+				const output = row.querySelector("[data-rule-intensity-value]");
+				if (output) output.textContent = `${intensitySlider.value}%`;
+			}
 			const colorForm = row.querySelector("[data-rule-colors]");
 			if (colorForm) colorForm.data = { icon_color: rule.icon_color || "", text_color: rule.text_color || "", background_color: rule.background_color || "" };
 
