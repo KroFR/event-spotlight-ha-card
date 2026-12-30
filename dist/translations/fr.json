@@ -81,6 +81,8 @@
 			"icon_color": "Couleur de l’icône",
 			"text_color": "Couleur du titre",
 			"background_color": "Couleur du fond",
+			"background_intensity": "Intensité du fond",
+			"reset_intensity": "Réinitialiser à 9 %",
 			"icon_background": "Afficher la couleur derrière l’icône",
 			"card_background": "Afficher la couleur en arrière-plan",
 			"next_match_only": "Afficher uniquement le prochain événement",
