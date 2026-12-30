@@ -95,8 +95,6 @@ const TRANSLATIONS = {
 				icon_color: "Icon color",
 				text_color: "Text color",
 				background_color: "Background color",
-				background_intensity: "Background intensity",
-				reset_intensity: "Reset to 9%",
 				icon_background: "Show color behind the icon",
 				card_background: "Show color in the background",
 				next_match_only: "Only show the next matching event",
@@ -1850,7 +1848,7 @@ class EventSpotlightCard extends HTMLElement {
 				width: auto;
 				min-width: 0;
 				padding: 4px 10px 4px 6px;
-				border: 1px solid var(--divider-color);
+				border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color));
 				border-radius: 999px;
 				background: color-mix(
 					in srgb,
@@ -1922,7 +1920,7 @@ class EventSpotlightCard extends HTMLElement {
 				min-height: 54px;
 				height: 54px;
 				padding: 6px 8px;
-				border: 1px solid var(--divider-color);
+				border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color));
 				border-radius: var(--ha-card-border-radius, 12px);
 				background: color-mix(
 					in srgb,
@@ -2119,7 +2117,7 @@ class EventSpotlightCard extends HTMLElement {
 				width: 100%;
 				min-height: 0;
 				padding: 8px 6px;
-				border: 1px solid var(--divider-color);
+				border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color));
 				border-radius: var(--ha-card-border-radius, 12px);
 				text-align: center;
 				background: color-mix(
@@ -2179,7 +2177,7 @@ class EventSpotlightCard extends HTMLElement {
 				width: 100%;
 				min-height: 66px;
 				padding: 5px 12px 5px 6px;
-				border: 1px solid var(--divider-color);
+				border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color));
 				border-radius: 999px;
 				background: var(--secondary-background-color, transparent);
 				box-shadow: var(--ha-card-box-shadow, none);
@@ -2448,7 +2446,7 @@ class EventSpotlightCard extends HTMLElement {
 				position: absolute;
 				inset: 0;
 				border-radius: inherit;
-				border: 1px solid var(--divider-color);
+				border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color));
 				background: var(--pulse-surface, transparent);
 				pointer-events: none;
 				z-index: -1;
@@ -2477,6 +2475,18 @@ class EventSpotlightCard extends HTMLElement {
 					box-shadow: inset 0 0 12px color-mix(in srgb, var(--event-highlight-color, var(--primary-color)) 55%, transparent);
 				}
 			}
+			/* Animate Glow on a separate surface so theme shadows remain intact. */
+			.event-glow:not(.ticker-event) {
+				position: relative;
+			}
+			.event-glow:not(.ticker-event)::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				border-radius: inherit;
+				pointer-events: none;
+				animation: event-spotlight-background-glow 2.4s ease-in-out infinite;
+			}
 			.event-bounce :is(.event-icon, .pro-icon, .bubble-dot, .ticker-dot) {
 				transform-origin: center;
 				will-change: transform;
@@ -2495,6 +2505,9 @@ class EventSpotlightCard extends HTMLElement {
 			.event-blink.event-pulse.event-glow {
 				animation: event-spotlight-background-blink 1.2s ease-in-out infinite, event-spotlight-background-glow 2.4s ease-in-out infinite;
 			}
+			/* Blink still animates the event background; Glow stays on its overlay. */
+			.event-glow:not(.ticker-event) { animation: none; }
+			.event-blink.event-glow:not(.ticker-event) { animation: event-spotlight-background-blink 1.2s ease-in-out infinite; }
 			@keyframes event-spotlight-background-pulse {
 				0%, 100% {
 					transform: scale(1);
@@ -2509,6 +2522,8 @@ class EventSpotlightCard extends HTMLElement {
 			.ticker-event.event-blink.event-pulse.event-glow { animation: event-spotlight-background-blink 1.2s ease-in-out infinite; }
 			@media (prefers-reduced-motion: reduce) {
 				.event-pulse::before { animation: none; }
+				.event-blink.event-glow:not(.ticker-event) { animation: none; }
+				.event-glow:not(.ticker-event)::after { animation: none; box-shadow: inset 0 0 7px color-mix(in srgb, var(--event-highlight-color, var(--primary-color)) 35%, transparent); }
 				.event-bounce :is(.event-icon, .pro-icon, .bubble-dot, .ticker-dot) {
 					animation: none;
 				}
