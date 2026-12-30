@@ -1,6 +1,6 @@
 # 🎯 Display rules
 
-[← Back to README](../README.md)
+[← Back to README](../README.md) · [Installation](./installation.md) · [Configuration](./configuration.md) · [Layouts](./layouts.md) · [Display rules](./rules.md) · [Examples](./examples.md) · [Translations](./translations.md)
 
 Rules determine **which events appear** and **how matching events look**. Every visible event must match an Include rule.
 
