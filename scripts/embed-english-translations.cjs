@@ -54,20 +54,21 @@ for (let i = start; i < source.length; i++) {
 if (end < 0) throw new Error('Unable to locate the end of the English dictionary');
 const current = vm.runInNewContext(`${source.slice(begin, end)}\nTRANSLATIONS.en`, {}, { timeout: 1000 });
 const equal = JSON.stringify(current) === JSON.stringify(dictionary);
+const formatted = JSON.stringify(dictionary, null, '\t').split('\n').map((line) => `\t${line}`).join('\n');
+const generated = `${marker}\nconst TRANSLATIONS = {\n\ten: ${formatted.trimStart()}\n};`;
+const formatMatches = source.slice(begin, end) === generated.slice(marker.length + 1);
 const preceding = source.slice(0, begin);
 const hasMarker = preceding.endsWith(`${marker}\n`);
 const from = hasMarker ? begin - marker.length - 1 : begin;
 const markerCount = (source.match(/\/\/ Generated from dist\/translations\/en\.json\. Do not edit manually\./g) || []).length;
 if (mode === '--check') {
-  if (!equal || !hasMarker || markerCount !== 1) {
+  if (!equal || !hasMarker || markerCount !== 1 || !formatMatches) {
     console.error('Embedded English fallback is out of sync');
     process.exit(1);
   }
   console.log('Embedded English fallback is synchronized.');
-} else if (!equal || !hasMarker || markerCount !== 1) {
+} else if (!equal || !hasMarker || markerCount !== 1 || !formatMatches) {
   if (markerCount > 1) throw new Error('Duplicate generated comments found');
-  const generated = `${marker}\nconst TRANSLATIONS = { en: ${JSON.stringify(dictionary, null, 2)}
-};`;
   fs.writeFileSync(target, source.slice(0, from) + generated + source.slice(end));
   console.log('Updated embedded English fallback.');
 } else {
