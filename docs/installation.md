@@ -1,6 +1,6 @@
 # 📦 Installation
 
-[← Back to README](../README.md)
+[← Back to README](../README.md) · [Installation](./installation.md) · [Configuration](./configuration.md) · [Layouts](./layouts.md) · [Display rules](./rules.md) · [Examples](./examples.md) · [Translations](./translations.md)
 
 #### Marketplace (HA 2026.11 and newer)
  
