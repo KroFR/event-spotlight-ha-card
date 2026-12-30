@@ -1,6 +1,6 @@
 # ⚙️ Configuration
 
-[← Back to README](../README.md)
+[← Back to README](../README.md) · [Installation](./installation.md) · [Configuration](./configuration.md) · [Layouts](./layouts.md) · [Display rules](./rules.md) · [Examples](./examples.md) · [Translations](./translations.md)
 
 Event Spotlight Card is configured in the Home Assistant visual editor or in YAML. Add one or more calendar entities and at least one matching **Include** rule. The card uses `calendar.get_events` to retrieve upcoming events.
 
