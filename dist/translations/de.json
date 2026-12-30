@@ -81,6 +81,8 @@
 			"icon_color": "Symbolfarbe",
 			"text_color": "Titelfarbe",
 			"background_color": "Hintergrundfarbe",
+			"background_intensity": "Hintergrundintensität",
+			"reset_intensity": "Auf 9 % zurücksetzen",
 			"icon_background": "Icon einfärben",
 			"card_background": "Kartenhintergrund einfärben",
 			"next_match_only": "Nur das nächste Ereignis anzeigen",
