@@ -3098,11 +3098,11 @@ class EventSpotlightCardEditor extends HTMLElement {
 					transition: transform .2s ease;
 				}
 
-				details[open] summary::after {
+				details[open] > summary::after {
 					transform: rotate(225deg);
 				}
 
-				details[open] summary {
+				details[open] > summary {
 					border-bottom: 1px solid var(--divider-color);
 				}
 
