@@ -2910,7 +2910,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 				<summary class="rule-card-summary">
 					<ha-icon class="rule-drag-handle${action === "exclude" ? " exclude-lock" : ""}" icon="${action === "exclude" ? "mdi:lock-outline" : "mdi:drag"}" draggable="true"></ha-icon>
 					<span class="rule-card-identity">${icon ? `<ha-icon class="rule-card-icon" icon="${icon}" style="color:${iconColor}"></ha-icon>` : ""}<span class="rule-card-title">${title}</span></span>
-					<span class="rule-card-actions"><span class="rule-type rule-type-${action}">${actionLabel}</span><button class="rule-duplicate" data-rule-duplicate="${index}" type="button" title="${this._t("rules.duplicate")}" aria-label="${this._t("rules.duplicate")}"><ha-icon icon="mdi:content-copy"></ha-icon></button><button class="rule-remove" data-rule-remove="${index}" type="button" title="${this._t("rules.remove")}"><ha-icon icon="mdi:delete-outline"></ha-icon></button><span class="rule-toggle-icons" aria-hidden="true"><ha-icon class="rule-toggle-down" icon="mdi:chevron-down"></ha-icon><ha-icon class="rule-toggle-up" icon="mdi:chevron-up"></ha-icon></span></span>
+					<span class="rule-card-actions"><span class="rule-type rule-type-${action}">${actionLabel}</span><button class="rule-duplicate" data-rule-duplicate="${index}" type="button" title="${this._t("rules.duplicate")}" aria-label="${this._t("rules.duplicate")}"><ha-icon icon="mdi:content-copy"></ha-icon></button><button class="rule-remove" data-rule-remove="${index}" type="button" title="${this._t("rules.remove")}"><ha-icon icon="mdi:delete-outline"></ha-icon></button><span class="rule-toggle-icons" aria-hidden="true"><ha-icon class="rule-toggle-chevron" icon="mdi:chevron-down"></ha-icon></span></span>
 				</summary>
 				<div class="rule-card-content">
 					<section class="rule-editor-group">
@@ -3095,7 +3095,7 @@ class EventSpotlightCardEditor extends HTMLElement {
 					border-right: 2px solid var(--secondary-text-color);
 					border-bottom: 2px solid var(--secondary-text-color);
 					transform: rotate(45deg);
-					transition: transform .2s ease;
+					transition: transform 200ms ease;
 				}
 
 				details[open] > summary::after {
@@ -3303,9 +3303,8 @@ class EventSpotlightCardEditor extends HTMLElement {
 				}
 				.rule-toggle-icons { display:flex; align-items:center; justify-content:center; width:24px; color:var(--secondary-text-color); }
 				.rule-toggle-icons ha-icon { --mdc-icon-size:20px; }
-				.rule-toggle-up { display:none; }
-				.rule-card[open] .rule-toggle-down { display:none; }
-				.rule-card[open] .rule-toggle-up { display:block; }
+				.rule-toggle-chevron { transform: rotate(0deg); transition: transform 200ms ease; }
+				.rule-card[open] > .rule-card-summary .rule-toggle-chevron { transform: rotate(180deg); }
 				.rule-card-content { display:grid; gap:12px; padding:12px; }
 				.rule-appearance { display:grid; gap:12px; }
 				.rule-editor-group { display:grid; gap:10px; padding:12px; border:1px solid var(--divider-color); border-radius:10px; background:var(--ha-card-background,var(--card-background-color)); }
@@ -3437,6 +3436,9 @@ class EventSpotlightCardEditor extends HTMLElement {
 					font-family: var(--code-font-family, monospace);
 				}
 
+				@media (prefers-reduced-motion: reduce) {
+					summary::after, .rule-toggle-chevron { transition: none; }
+				}
 				.hidden {
 					display: none !important;
 				}
